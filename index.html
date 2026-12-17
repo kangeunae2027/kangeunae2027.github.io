@@ -1,1 +1,2524 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>강은애 · 웹페이지</title><style>body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;background:#fff8f4;color:#222;display:grid;place-items:center;min-height:100vh}.card{max-width:440px;padding:32px;background:#fff;border-radius:18px;box-shadow:0 8px 30px rgba(0,0,0,.06);border-top:5px solid #f37321;text-align:center}h1{margin:0 0 12px;font-size:22px}p{margin:0;color:#666;line-height:1.6;font-size:15px}</style></head><body><div class="card"><h1>환영합니다</h1><p>무료 웹호스팅이 정상적으로 개설되었습니다.<br>kangeunae2027.github.io</p></div></body></html>
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="비의무 일반상가 화재보험 실태 및 필수 배상책임 특약 가이드" />
+    <meta property="og:description" content="소상공인 화재·배상안전 리포트 (2026 실무·판례 심층 개정판)" />
+    <meta property="og:url" content="https://kangeunae2027.github.io/" />
+    <title>일반상가 화재보험 가입실태 및 필수 배상책임 특약 심층 분석</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom CSS Style Configurations -->
+    <style>
+        @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 580px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 310px;
+            max-height: 360px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 330px;
+            }
+        }
+        .tab-btn.active {
+            background-color: #0f172a;
+            color: #ffffff;
+            border-color: #0f172a;
+            box-shadow: 0 2px 6px -1px rgba(15, 23, 42, 0.2);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background-color: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col justify-between">
+
+    <!-- Main Header -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+            <div>
+                <div class="flex items-center space-x-2">
+                    <span class="bg-rose-100 text-rose-800 text-xs font-semibold px-2.5 py-0.5 rounded border border-rose-200">소상공인 화재·배상안전 리포트</span>
+                    <span class="text-xs text-slate-500">2026 실무·판례 심층 개정판</span>
+                </div>
+                <h1 class="text-xl sm:text-2xl font-bold text-slate-900 mt-1">비의무 일반상가 화재보험 실태 및 필수 배상책임 특약 가이드</h1>
+            </div>
+            
+            <!-- Quick Navigation Tabs -->
+            <nav class="flex flex-wrap gap-1.5 sm:gap-2">
+                <button onclick="switchTab('tab1')" id="btn-tab1" class="tab-btn active px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg border border-slate-300 hover:bg-slate-100 transition-colors">
+                    📊 가입 실태
+                </button>
+                <button onclick="switchTab('tab2')" id="btn-tab2" class="tab-btn px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg border border-slate-300 hover:bg-slate-100 transition-colors">
+                    ⚖️ 3중 법적 위험
+                </button>
+                <button onclick="switchTab('tab-cases')" id="btn-tab-cases" class="tab-btn px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg border border-rose-300 hover:bg-rose-100 transition-colors bg-rose-50/80 text-rose-800 font-bold">
+                    📑 실제 피해 사례
+                </button>
+                <button onclick="switchTab('tab3')" id="btn-tab3" class="tab-btn px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg border border-slate-300 hover:bg-slate-100 transition-colors">
+                    🛡️ 필수 특약 6종 & 구내배상
+                </button>
+                <button onclick="switchTab('tab-target')" id="btn-tab-target" class="tab-btn px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg border border-amber-400 hover:bg-amber-100 transition-colors bg-amber-50 text-amber-950 font-bold shadow-2xs">
+                    🎯 타겟군 & 영업 스크립트
+                </button>
+                <button onclick="switchTab('tab4')" id="btn-tab4" class="tab-btn px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg border border-slate-300 hover:bg-slate-100 transition-colors bg-slate-50 text-slate-700">
+                    🧮 맞춤 진단/계산기
+                </button>
+                <button onclick="switchTab('tab5')" id="btn-tab5" class="tab-btn px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg border border-indigo-400 hover:bg-indigo-50 transition-colors text-indigo-700 bg-indigo-50 flex items-center gap-1.5 shadow-xs">
+                    <span class="inline-block w-2 h-2 rounded-full bg-indigo-600 animate-ping"></span>
+                    <span class="font-bold">✨ Gemini AI 솔루션</span>
+                    <span class="bg-indigo-600 text-white text-[10px] px-1.5 py-0.2 rounded font-bold">3 Flash</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-grow">
+
+        <!-- Top Key Summary Metrics Cards -->
+        <section class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 mb-6">
+            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs flex flex-col justify-between">
+                <span class="text-xs font-medium text-slate-500">비의무 일반상가 가입률</span>
+                <div class="my-1.5 flex items-baseline justify-between">
+                    <span class="text-2xl sm:text-3xl font-extrabold text-rose-600">30%~38%</span>
+                    <span class="text-[11px] text-rose-600 font-medium">⚠️ 10곳 중 7곳 무보험</span>
+                </div>
+                <p class="text-[11px] text-slate-500">1층 100㎡ 미만 영세상가 사각지대</p>
+            </div>
+
+            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs flex flex-col justify-between">
+                <span class="text-xs font-medium text-slate-500">소규모 음식점 화재 비중</span>
+                <div class="my-1.5 flex items-baseline justify-between">
+                    <span class="text-2xl sm:text-3xl font-extrabold text-slate-900">79.9%</span>
+                    <span class="text-[11px] text-amber-600 font-semibold">🔥 위험 집중구역</span>
+                </div>
+                <p class="text-[11px] text-slate-500">100㎡ 미만 조리 취급 매장 다발</p>
+            </div>
+
+            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs flex flex-col justify-between">
+                <span class="text-xs font-medium text-slate-500">구내치료비 특약 가입률</span>
+                <div class="my-1.5 flex items-baseline justify-between">
+                    <span class="text-2xl sm:text-3xl font-extrabold text-indigo-700">20%~30%</span>
+                    <span class="text-[11px] text-indigo-600 font-medium">🩹 저조한 가입률</span>
+                </div>
+                <p class="text-[11px] text-slate-500">시설배상 가입자 대다수 누락</p>
+            </div>
+
+            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs flex flex-col justify-between">
+                <span class="text-xs font-medium text-slate-500">실화자 손해배상 책임비율</span>
+                <div class="my-1.5 flex items-baseline justify-between">
+                    <span class="text-2xl sm:text-3xl font-extrabold text-amber-600">60%~80%</span>
+                    <span class="text-[11px] text-amber-700 font-medium">⚖️ 경과실 배상</span>
+                </div>
+                <p class="text-[11px] text-slate-500">개정 실화책임법 법원 판례 기준</p>
+            </div>
+        </section>
+
+        <!-- TAB 1: 가입 실태 & 사각지대 분석 -->
+        <section id="tab1" class="tab-content space-y-6">
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs">
+                <h2 class="text-lg font-bold text-slate-900 mb-2">📌 Section 1. 일반 상가 화재보험 가입 실태 및 제도적 사각지대</h2>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-6">
+                    국내 상가 안전망은 법적 과태료 부과 여부에 따라 극단적으로 양극화되어 있습니다. 대형 점포 및 다중이용업소는 95%~100% 가입률을 보이는 반면, 음식점의 대다수를 차지하는 1층 100㎡ 미만 영세 상가는 법적 강제 규정이 없어 무방비 상태로 방치되어 있습니다.
+                </p>
+
+                <!-- Grid: Chart 1 & Chart 2 -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-center">
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <div class="flex items-center justify-between mb-3 px-1">
+                            <h3 class="text-xs sm:text-sm font-bold text-slate-800">시설 유형별 화재보험 실질 가입률 (%)</h3>
+                            <span class="text-[10px] bg-slate-200 text-slate-700 px-2 py-0.5 rounded">행안부·손보협회</span>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="subscriptionRateChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <div class="flex items-center justify-between mb-3 px-1">
+                            <h3 class="text-xs sm:text-sm font-bold text-slate-800">소상공인 화재보험 미가입 주된 사유</h3>
+                            <span class="text-[10px] bg-slate-200 text-slate-700 px-2 py-0.5 rounded">소진공 실태조사</span>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="nonSubReasonChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Legal Class Table -->
+                <div class="mt-8">
+                    <h3 class="text-sm font-bold text-slate-900 mb-3 flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-slate-800 inline-block"></span>
+                        상가 법적 구분별 의무 보험 비교표
+                    </h3>
+                    <div class="overflow-x-auto rounded-xl border border-slate-200">
+                        <table class="w-full text-left text-xs sm:text-sm text-slate-700">
+                            <thead class="bg-slate-100 text-slate-800 font-semibold border-b border-slate-200">
+                                <tr>
+                                    <th class="p-3">구분</th>
+                                    <th class="p-3">관련 법률</th>
+                                    <th class="p-3">주요 대상 기준</th>
+                                    <th class="p-3">실질 가입률</th>
+                                    <th class="p-3">미가입 시 제재</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 bg-white">
+                                <tr class="hover:bg-slate-50">
+                                    <td class="p-3 font-semibold text-slate-900">특수건물</td>
+                                    <td class="p-3 text-slate-500">화재배상책임법</td>
+                                    <td class="p-3">2,000㎡ 이상 대형음식점, 11층 이상 건물 등</td>
+                                    <td class="p-3 font-bold text-emerald-600">100% 근접</td>
+                                    <td class="p-3 text-rose-600 font-medium">500만 원 이하 벌금</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="p-3 font-semibold text-slate-900">다중이용업소</td>
+                                    <td class="p-3 text-slate-500">다중이용업소법</td>
+                                    <td class="p-3">지하 66㎡ 이상, 2층 이상 100㎡ 이상 음식점 등</td>
+                                    <td class="p-3 font-bold text-emerald-600">99%~100%</td>
+                                    <td class="p-3 text-rose-600 font-medium">최대 300만 원 과태료</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="p-3 font-semibold text-slate-900">재난취약시설</td>
+                                    <td class="p-3 text-slate-500">재난안전법</td>
+                                    <td class="p-3">1층 바닥면적 100㎡ 이상 일반·휴게음식점 등</td>
+                                    <td class="p-3 font-bold text-emerald-600">95%~100%</td>
+                                    <td class="p-3 text-rose-600 font-medium">최대 300만 원 과태료</td>
+                                </tr>
+                                <tr class="hover:bg-rose-50/50 bg-rose-50/30">
+                                    <td class="p-3 font-bold text-rose-700">비의무 일반상가</td>
+                                    <td class="p-3 text-rose-600 font-medium">임의 가입 (법적 강제 없음)</td>
+                                    <td class="p-3 font-medium">1층 100㎡ 미만 음식점, 일반 소매점, 이미용실 등</td>
+                                    <td class="p-3 font-extrabold text-rose-600">약 30%~38%</td>
+                                    <td class="p-3 text-slate-400">제재 없음 (자율 판단)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: 3중 법적 & 재무적 리스크 -->
+        <section id="tab2" class="tab-content hidden space-y-6">
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs">
+                <h2 class="text-lg font-bold text-slate-900 mb-2">📌 Section 2. 비의무 업소 화재 발생 시 3중 연쇄 법적·재무 위기</h2>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-6">
+                    무보험 상태에서 화재가 발생하면 사업자는 단순히 자신의 재산을 잃는 것에 그치지 않습니다. 개정된 실화책임법, 민법상 임대차 반환 의무, 상법상 보험자대위 구상권, 형법상 실화죄 벌금형이 동시에 작용하여 회생 불가능한 재무적 파탄에 직면합니다.
+                </p>
+
+                <!-- 3-Step Risk Cards Flow -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+                    <!-- Risk 1 -->
+                    <div class="border border-rose-200 rounded-xl p-4 bg-rose-50/30 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="bg-rose-600 text-white text-[10px] font-bold px-2 py-0.5 rounded">1차 위기</span>
+                                <span class="text-xs font-bold text-rose-700">실화책임법</span>
+                            </div>
+                            <h3 class="text-sm font-bold text-slate-900 mb-1">제3자 민사 손해배상 (60~80%)</h3>
+                            <p class="text-xs text-slate-600 leading-normal">
+                                2009년 법 개정으로 단순 부주의(경과실) 화재도 이웃 점포 연소 피해, 유독가스 오염, 진화 소화수 누수 피해에 대해 배상 의무가 발생합니다.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-rose-200/60 text-[11px] text-rose-800 font-semibold">
+                            ⚠️ 피해액 수억~수십억 원 폭증 위험
+                        </div>
+                    </div>
+
+                    <!-- Risk 2 -->
+                    <div class="border border-amber-200 rounded-xl p-4 bg-amber-50/30 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="bg-amber-600 text-white text-[10px] font-bold px-2 py-0.5 rounded">2차 위기</span>
+                                <span class="text-xs font-bold text-amber-700">임대차 & 상법 682조</span>
+                            </div>
+                            <h3 class="text-sm font-bold text-slate-900 mb-1">건물주 보험사의 대위 구상권</h3>
+                            <p class="text-xs text-slate-600 leading-normal">
+                                "건물주 보험이 있으니 안심"이라는 오판! 건물주 보험사는 건물주에게 보험금을 지급한 뒤, 원인 제공자인 세입자에게 전액 구상권을 청구합니다.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-amber-200/60 text-[11px] text-amber-800 font-semibold">
+                            ⚠️ 세입자 원상복구 무과실 입증 불가시 전액 배상
+                        </div>
+                    </div>
+
+                    <!-- Risk 3 -->
+                    <div class="border border-slate-200 rounded-xl p-4 bg-slate-100/50 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="bg-slate-800 text-white text-[10px] font-bold px-2 py-0.5 rounded">3차 위기</span>
+                                <span class="text-xs font-bold text-slate-700">형법 170·171조</span>
+                            </div>
+                            <h3 class="text-sm font-bold text-slate-900 mb-1">형사 벌금 및 금고형</h3>
+                            <p class="text-xs text-slate-600 leading-normal">
+                                소방 감식 결과 조리 기구 방치나 전기 배선 관리 소홀 발견 시, 단순 실화죄(최대 1.5천만 원) 또는 업무상실화죄(최대 2천만 원/3년 이하 금고) 부과.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-300 text-[11px] text-slate-800 font-semibold">
+                            ⚠️ 민사 배상과 별도로 국고 귀속 벌금 발생
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Landmark Precedent Analysis -->
+                <div class="bg-slate-900 text-white rounded-xl p-5">
+                    <div class="flex items-center space-x-2 mb-2">
+                        <span class="bg-amber-400 text-slate-900 text-[10px] font-extrabold px-2 py-0.5 rounded">핵심 판례</span>
+                        <h3 class="text-sm font-bold text-amber-300">대법원 2017. 5. 18. 선고 2012다86895 전원합의체 판결 분석</h3>
+                    </div>
+                    <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                        대법원은 임차 점포에서 화재 발생 시 손해 범위에 따라 입증 책임을 명확히 이원화하였습니다. 이 판결의 핵심을 이해해야 보장 공백 없는 보험 배상액을 설계할 수 있습니다.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                        <div class="bg-slate-800 p-3.5 rounded-lg border border-slate-700">
+                            <span class="text-amber-400 font-bold block mb-1">1. 임차 구역 내부 손해</span>
+                            <p class="text-slate-300 leading-normal">
+                                임차인이 자신이 주의 의무를 다했음(무과실)을 증명하지 못하는 한, 임대인에게 채무불이행에 따른 원상복구 배상 책임을 전적으로 집니다.
+                            </p>
+                        </div>
+                        <div class="bg-slate-800 p-3.5 rounded-lg border border-slate-700">
+                            <span class="text-sky-400 font-bold block mb-1">2. 임차 구역 외(상층부/공용) 연소 손해</span>
+                            <p class="text-slate-300 leading-normal">
+                                임대인이 임차인의 보존의무 위반과 화재 확대 사이의 인과관계를 입증해야 배상 책임이 성립합니다. (★ 임차자배상 특약이 아닌 <b class="text-white">화재배상책임 특약</b>으로 담보되는 영역)
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB: 실제 화재 피해 사례 4선 -->
+        <section id="tab-cases" class="tab-content hidden space-y-6">
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-slate-200 gap-2 mb-6">
+                    <div>
+                        <h2 class="text-lg font-bold text-slate-900">📌 Section 2-B. 의무보험 가입 제외 대상군의 실제 화재 피해 및 판례 사례</h2>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+                            "설마 우리 가게에 불이 나겠어?"라는 안일한 생각이 불러온 소규모 비의무 상가의 실제 참사와 판결을 분석합니다.
+                        </p>
+                    </div>
+                    <span class="text-xs bg-rose-50 text-rose-700 font-bold px-3 py-1 rounded-lg border border-rose-200 shrink-0">
+                        판례 & 손해사정 실무
+                    </span>
+                </div>
+
+                <!-- 4 Case Cards Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <!-- Case 1 -->
+                    <div class="border border-slate-200 rounded-xl p-4.5 bg-white shadow-2xs hover:border-rose-400 transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+                                    사례 1: 1층 치킨호프 튀김유 과열 & 닥트 연소
+                                </span>
+                                <span class="text-[10px] bg-rose-100 text-rose-800 font-extrabold px-2 py-0.5 rounded">개인파산</span>
+                            </div>
+                            <div class="bg-slate-50 p-2.5 rounded-lg text-[11px] text-slate-600 space-y-1 mb-3">
+                                <div>• <b>사업장</b>: 지상 1층 일반음식점 (68㎡, 100㎡ 미만 비의무)</div>
+                                <div>• <b>발화원인</b>: 배달 주문 급증 중 튀김기름 과열로 후드·닥트 연소</div>
+                                <div>• <b>연소확산</b>: 건물 외벽 닥트를 타고 2층 보습학원 및 3층 주택 번짐</div>
+                            </div>
+                            <p class="text-xs text-slate-700 leading-relaxed mb-3">
+                                총 손해액 3억 8,000만 원 발생. 법원은 실화책임법에 따라 경과실 감경 후 <b>70% 배상 책임(1억 5,050만 원)</b> 판결. 또한 건물주 화재보험사가 지급한 건물 수리비 <b>1억 1,550만 원에 대해 대위 구상권</b> 청구. 형사 벌금 500만 원까지 더해져 <b>총 자부담 2억 7,100만 원</b>으로 폐업 및 파산 신청.
+                            </p>
+                        </div>
+                        <div class="pt-2.5 border-t border-slate-100 text-[11px] font-semibold text-rose-700">
+                            💡 교훈: 1층 100㎡ 미만 영세 음식점 화재 비중이 79.9%에 달함에도 무보험 방치.
+                        </div>
+                    </div>
+
+                    <!-- Case 2 -->
+                    <div class="border border-slate-200 rounded-xl p-4.5 bg-white shadow-2xs hover:border-rose-400 transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                                    사례 2: 1층 의류점 심야 분전반 누전 (실제 법원 판결)
+                                </span>
+                                <span class="text-[10px] bg-amber-100 text-amber-800 font-extrabold px-2 py-0.5 rounded">70% 책임</span>
+                            </div>
+                            <div class="bg-slate-50 p-2.5 rounded-lg text-[11px] text-slate-600 space-y-1 mb-3">
+                                <div>• <b>사업장</b>: 지상 1층 의류 도소매 매장 (42㎡, 비의무 상가)</div>
+                                <div>• <b>발화원인</b>: 영업 종료 후 벽면 콘센트 트래킹 현상(전기 누전)</div>
+                                <div>• <b>연소확산</b>: 목재 인테리어를 타고 좌우 3개 점포 전소</div>
+                            </div>
+                            <p class="text-xs text-slate-700 leading-relaxed mb-3">
+                                점주는 "불을 쓰는 식당이 아니어서 보험이 필요 없다"고 여겼으나, 총 손해 4억 1,000만 원 발생. 법원(서울중앙지법)은 점유자의 공작물 보존·관리 소홀을 인정해 <b>70% 배상 책임(2억 8,700만 원)</b> 판결. "건물주 보험이 있으니 괜찮다"는 주장은 배척됨.
+                            </p>
+                        </div>
+                        <div class="pt-2.5 border-t border-slate-100 text-[11px] font-semibold text-amber-700">
+                            💡 교훈: 전기 누전은 업종과 무관하게 발생하며 점유자 무과실 입증 불가시 전액 배상.
+                        </div>
+                    </div>
+
+                    <!-- Case 3 -->
+                    <div class="border border-slate-200 rounded-xl p-4.5 bg-white shadow-2xs hover:border-rose-400 transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full bg-sky-500"></span>
+                                    사례 3: 지하 카페 전열기 화재 & 소화수 침수 대참사
+                                </span>
+                                <span class="text-[10px] bg-sky-100 text-sky-800 font-extrabold px-2 py-0.5 rounded">침수 배상</span>
+                            </div>
+                            <div class="bg-slate-50 p-2.5 rounded-lg text-[11px] text-slate-600 space-y-1 mb-3">
+                                <div>• <b>사업장</b>: 지하 1층 디저트 카페 (55㎡, 지하 66㎡ 미만 비의무)</div>
+                                <div>• <b>발화원인</b>: 심야 라디에이터 전열기 과열로 쓰레기통 착화</div>
+                                <div>• <b>특이손해</b>: 불길은 작았으나 소방차 살수로 옆 전자기기 수리점 침수</div>
+                            </div>
+                            <p class="text-xs text-slate-700 leading-relaxed mb-3">
+                                화재 자체 피해는 3,000만 원에 불과했으나, 소방 호스 고압 소화수가 옆 매장 고가 전자 장비와 메인 서버실로 흘러들어 <b>1억 8,500만 원의 침수 손해</b> 발생. 소화 작업으로 인한 침수 손해 역시 화재와의 상당인과관계가 인정되어 전액 화재 점주가 자비로 배상.
+                            </p>
+                        </div>
+                        <div class="pt-2.5 border-t border-slate-100 text-[11px] font-semibold text-sky-700">
+                            💡 교훈: 화재배상책임 특약이 있어야 소화수 누수 손해까지 온전히 커버 가능.
+                        </div>
+                    </div>
+
+                    <!-- Case 4 -->
+                    <div class="border border-slate-200 rounded-xl p-4.5 bg-white shadow-2xs hover:border-rose-400 transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full bg-purple-500"></span>
+                                    사례 4: 대법원 2012다86895 전원합의체 리딩 판례
+                                </span>
+                                <span class="text-[10px] bg-purple-100 text-purple-800 font-extrabold px-2 py-0.5 rounded">특약 분리 함정</span>
+                            </div>
+                            <div class="bg-slate-50 p-2.5 rounded-lg text-[11px] text-slate-600 space-y-1 mb-3">
+                                <div>• <b>사건개요</b>: 1층 점포 화재가 2층, 3층 상층부로 확산되어 건물 전소</div>
+                                <div>• <b>가입상태</b>: 임차자배상책임만 2억 원 가입 (화재배상 대물 누락)</div>
+                                <div>• <b>보험사 분쟁</b>: "임차 구역 외 상층부는 임차자배상 대상 아님" 지급 거절</div>
+                            </div>
+                            <p class="text-xs text-slate-700 leading-relaxed mb-3">
+                                임차 매장 내부(1층)는 임차자배상으로 처리되었으나, <b>2~3층 건물 부분은 '타인의 재물'로 취급되어 임차자배상 특약에서 면책</b> 통보를 받음. 세입자는 화재배상(대물) 특약이 없어 상층부 손해 3억 5,000만 원을 고스란히 빚으로 떠안음.
+                            </p>
+                        </div>
+                        <div class="pt-2.5 border-t border-slate-100 text-[11px] font-semibold text-purple-700">
+                            💡 교훈: 임차인은 반드시 [임차자배상]과 [화재배상책임]을 동시 가입해야 함.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: 필수 배상책임 특약 6종 & 구내배상 -->
+        <section id="tab3" class="tab-content hidden space-y-6">
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-slate-200 gap-2 mb-6">
+                    <div>
+                        <h2 class="text-lg font-bold text-slate-900">📌 Section 3. 일반 상가 사업자를 위한 필수 배상책임 특약 분석</h2>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+                            기본 화재보험은 '내 매장'만 보상합니다. 제3자 피해, 임대인 구상권, 매장 내 고객 사고를 막는 핵심 특약과 구내치료비 특약을 심층 분석합니다.
+                        </p>
+                    </div>
+                    <span class="text-xs bg-emerald-50 text-emerald-800 font-bold px-3 py-1 rounded-lg border border-emerald-200 shrink-0">
+                        🩹 시설배상 & 구내치료비 포함
+                    </span>
+                </div>
+
+                <!-- Rider Cards Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <!-- Rider 1 -->
+                    <div class="border border-slate-200 rounded-xl p-4 hover:border-amber-400 transition-all bg-white shadow-2xs">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="font-bold text-slate-900 text-sm">🔥 화재배상책임</h3>
+                            <span class="text-[10px] bg-amber-100 text-amber-800 font-semibold px-2 py-0.5 rounded">제3자 피해</span>
+                        </div>
+                        <p class="text-xs text-slate-600 mb-3 min-h-[36px]">
+                            이웃 점포 연소, 유독가스 오염, 소화수 누수 손해 및 법정 소송 방어비용 보장.
+                        </p>
+                        <div class="bg-slate-50 p-2.5 rounded-lg space-y-1 text-[11px]">
+                            <div class="flex justify-between text-slate-500">
+                                <span>면책 사항:</span>
+                                <span class="font-medium text-slate-700">임차 매장 자체 (자기점유)</span>
+                            </div>
+                            <div class="flex justify-between font-bold text-amber-700 pt-1 border-t border-slate-200">
+                                <span>권장 한도:</span>
+                                <span>대인 1.5억 / 대물 10억 이상</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Rider 2 -->
+                    <div class="border border-slate-200 rounded-xl p-4 hover:border-amber-400 transition-all bg-white shadow-2xs">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="font-bold text-slate-900 text-sm">🏢 임차자배상책임</h3>
+                            <span class="text-[10px] bg-sky-100 text-sky-800 font-semibold px-2 py-0.5 rounded">건물주/임대인</span>
+                        </div>
+                        <p class="text-xs text-slate-600 mb-3 min-h-[36px]">
+                            임차한 매장 내부 전소 및 구조체 훼손 시 건물주 보험사의 대위 구상권 방어.
+                        </p>
+                        <div class="bg-slate-50 p-2.5 rounded-lg space-y-1 text-[11px]">
+                            <div class="flex justify-between text-slate-500">
+                                <span>면책 사항:</span>
+                                <span class="font-medium text-slate-700">임차 구역 외 타인 건물</span>
+                            </div>
+                            <div class="flex justify-between font-bold text-sky-700 pt-1 border-t border-slate-200">
+                                <span>권장 한도:</span>
+                                <span>건물 평가액 100% 전액 설정</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Rider 3: 시설소유자배상 + 구내치료비 특화 카드 -->
+                    <div class="border-2 border-emerald-300 rounded-xl p-4 hover:border-emerald-500 transition-all bg-emerald-50/20 shadow-2xs relative">
+                        <span class="absolute -top-2.5 right-3 bg-emerald-600 text-white text-[9px] font-extrabold px-2 py-0.5 rounded-full shadow-2xs">
+                            구내치료비 연계 필수
+                        </span>
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="font-bold text-slate-900 text-sm">🚶 시설소유(관리)자배상</h3>
+                            <span class="text-[10px] bg-emerald-100 text-emerald-800 font-semibold px-2 py-0.5 rounded">일상 영업 사고</span>
+                        </div>
+                        <p class="text-xs text-slate-600 mb-3 min-h-[36px]">
+                            매장 바닥 미끄러짐 낙상, 간판/조명 낙하 부상, 자동문 끼임 사고 등 법률상 배상책임 보장.
+                        </p>
+                        <div class="bg-white p-2.5 rounded-lg space-y-1 text-[11px] border border-emerald-200">
+                            <div class="flex justify-between text-slate-500">
+                                <span>보상 원칙:</span>
+                                <span class="font-medium text-rose-600">과실책임주의 (과실상계)</span>
+                            </div>
+                            <div class="flex justify-between font-bold text-emerald-800 pt-1 border-t border-slate-200">
+                                <span>권장 한도:</span>
+                                <span>대인 1억~3억 / 대물 5천만~1억</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Rider 4 -->
+                    <div class="border border-slate-200 rounded-xl p-4 hover:border-amber-400 transition-all bg-white shadow-2xs">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="font-bold text-slate-900 text-sm">🍲 음식물배상책임</h3>
+                            <span class="text-[10px] bg-purple-100 text-purple-800 font-semibold px-2 py-0.5 rounded">외식업 필수</span>
+                        </div>
+                        <p class="text-xs text-slate-600 mb-3 min-h-[36px]">
+                            음식 섭취 후 집단 식중독, 이물질 혼입 치아 파절, 배달 음식 변질 사고.
+                        </p>
+                        <div class="bg-slate-50 p-2.5 rounded-lg space-y-1 text-[11px]">
+                            <div class="flex justify-between text-slate-500">
+                                <span>면책 사항:</span>
+                                <span class="font-medium text-slate-700">부패 인지 후 방치한 중과실</span>
+                            </div>
+                            <div class="flex justify-between font-bold text-purple-700 pt-1 border-t border-slate-200">
+                                <span>권장 한도:</span>
+                                <span>1인당 5천만 / 1사고당 3억~5억</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Rider 5 -->
+                    <div class="border border-slate-200 rounded-xl p-4 hover:border-amber-400 transition-all bg-white shadow-2xs">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="font-bold text-slate-900 text-sm">🔥 가스사고배상책임</h3>
+                            <span class="text-[10px] bg-rose-100 text-rose-800 font-semibold px-2 py-0.5 rounded">가스 사용처</span>
+                        </div>
+                        <p class="text-xs text-slate-600 mb-3 min-h-[36px]">
+                            LPG 용기 및 도시가스(LNG) 배관 누출, 배관 파열 폭발 피해.
+                        </p>
+                        <div class="bg-slate-50 p-2.5 rounded-lg space-y-1 text-[11px]">
+                            <div class="flex justify-between text-slate-500">
+                                <span>면책 사항:</span>
+                                <span class="font-medium text-slate-700">법정 검사 미필, 고의 조작</span>
+                            </div>
+                            <div class="flex justify-between font-bold text-rose-700 pt-1 border-t border-slate-200">
+                                <span>권장 한도:</span>
+                                <span>사망 1.5억 / 대물 3억~10억</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Rider 6 -->
+                    <div class="border border-slate-200 rounded-xl p-4 hover:border-amber-400 transition-all bg-white shadow-2xs">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="font-bold text-slate-900 text-sm">⚖️ 화재벌금</h3>
+                            <span class="text-[10px] bg-slate-200 text-slate-800 font-semibold px-2 py-0.5 rounded">형사 리스크</span>
+                        </div>
+                        <p class="text-xs text-slate-600 mb-3 min-h-[36px]">
+                            형법 제170조(실화) 및 제171조(업무상실화) 확정 판결 시 벌금 실손 보상.
+                        </p>
+                        <div class="bg-slate-50 p-2.5 rounded-lg space-y-1 text-[11px]">
+                            <div class="flex justify-between text-slate-500">
+                                <span>면책 사항:</span>
+                                <span class="font-medium text-slate-700">고의적 방화, 방화 교사</span>
+                            </div>
+                            <div class="flex justify-between font-bold text-slate-800 pt-1 border-t border-slate-200">
+                                <span>권장 한도:</span>
+                                <span>1사고당 2,000만 원 (법정 최고)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Deep Dive Box: 일반보험 구내배상책임(구내치료비 추가특별약관) 심층 분석 -->
+                <div class="mt-8 border-2 border-indigo-200 rounded-2xl p-6 bg-gradient-to-br from-indigo-50/40 via-white to-slate-50 shadow-2xs">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-indigo-100">
+                        <div class="flex items-center space-x-2.5">
+                            <span class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-base shadow-xs">🩹</span>
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <h3 class="text-base font-extrabold text-slate-900">시설소유배상의 핵심 히든 특약: 「구내배상책임 (구내치료비 특약)」 심층 분석</h3>
+                                    <span class="bg-indigo-100 text-indigo-800 text-[10px] font-bold px-2 py-0.5 rounded-full border border-indigo-200">소상공인 필수</span>
+                                </div>
+                                <p class="text-xs text-slate-500">기본 시설배상(과실책임)의 맹점을 완벽 보완하는 '무과실 실손 치료비' 담보</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2 text-xs">
+                            <span class="bg-amber-100 text-amber-900 font-bold px-2.5 py-1 rounded-md border border-amber-200">
+                                📉 가입률: 약 20%~30% 내외 (극히 저조)
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- 4 Comparison Cards Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 my-6 text-xs">
+                        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs space-y-1.5">
+                            <span class="text-slate-400 font-semibold block text-[11px]">📊 실질 가입 현황</span>
+                            <span class="text-lg font-black text-rose-600">20% ~ 30%</span>
+                            <p class="text-slate-600 leading-normal text-[11px]">
+                                시설배상 가입자 10명 중 7명이 누락. 전체 비의무 상가 기준으로는 10% 미만에 불과합니다.
+                            </p>
+                        </div>
+
+                        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs space-y-1.5">
+                            <span class="text-slate-400 font-semibold block text-[11px]">⚖️ 보상 비율 및 과실상계</span>
+                            <span class="text-lg font-black text-emerald-600">100% 실비 보상</span>
+                            <p class="text-slate-600 leading-normal text-[11px]">
+                                <b>과실상계 없음!</b> 손님 100% 부주의 사고라도 가입한도 내 실제 치료비 전액을 지급합니다.
+                            </p>
+                        </div>
+
+                        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs space-y-1.5">
+                            <span class="text-slate-400 font-semibold block text-[11px]">💰 권장 보상 한도액</span>
+                            <span class="text-lg font-black text-indigo-700">1인당 300만~500만</span>
+                            <p class="text-slate-600 leading-normal text-[11px]">
+                                1사고당 1,000만~2,000만 원 한도로 설정하여 응급실·골절 수술비까지 완벽 방어.
+                            </p>
+                        </div>
+
+                        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs space-y-1.5">
+                            <span class="text-slate-400 font-semibold block text-[11px]">💵 추가 월 보험료 부담</span>
+                            <span class="text-lg font-black text-slate-800">월 2천 ~ 5천 원</span>
+                            <p class="text-slate-600 leading-normal text-[11px]">
+                                커피 한 잔 값의 매우 저렴한 보험료로 고객과의 악성 민원과 도의적 분쟁을 방어합니다.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Comparison Section: 시설소유배상책임 vs 구내배상책임(구내치료비) 7대 핵심 차이점 비교 분석 -->
+                    <div class="mb-8 bg-white p-5 rounded-xl border border-indigo-200 shadow-xs">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3 pb-3 border-b border-slate-200">
+                            <div>
+                                <h4 class="text-sm font-extrabold text-slate-900 flex items-center gap-2">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-indigo-600 inline-block"></span>
+                                    <span>⚖️ 시설소유(관리)자배상책임 vs 구내배상책임(구내치료비) 7대 핵심 차이점 전격 비교</span>
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-0.5">상가 매장에서 손님 사고 발생 시 두 특약의 보상 기준, 보상 한도, 과실상계 차이를 정밀 대조합니다.</p>
+                            </div>
+                            <span class="bg-indigo-50 text-indigo-700 text-[11px] font-bold px-2.5 py-1 rounded-lg border border-indigo-200 shrink-0">
+                                상호보완 필수 결합
+                            </span>
+                        </div>
+
+                        <div class="overflow-x-auto rounded-xl border border-slate-200 mb-6">
+                            <table class="w-full text-left text-xs text-slate-700">
+                                <thead class="bg-slate-100 text-slate-800 font-semibold border-b border-slate-200">
+                                    <tr>
+                                        <th class="p-3 w-1/5">비교 기준 항목</th>
+                                        <th class="p-3 w-2/5 bg-slate-50 text-slate-900 border-r border-slate-200">기본 시설소유(관리)자배상책임</th>
+                                        <th class="p-3 w-2/5 bg-indigo-50/70 text-indigo-950 font-bold">구내배상책임 (구내치료비 특약)</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-200 bg-white">
+                                    <tr class="hover:bg-slate-50">
+                                        <td class="p-3 font-semibold text-slate-900 bg-slate-50/50">1. 법적 보상 성격</td>
+                                        <td class="p-3 text-slate-700 border-r border-slate-200">
+                                            민법 제750조·758조 기반 <b>과실책임주의</b><br>
+                                            <span class="text-[11px] text-slate-500">※ 점주의 시설 하자 또는 관리상 과실 입증 필수</span>
+                                        </td>
+                                        <td class="p-3 bg-indigo-50/30 text-indigo-950 font-medium">
+                                            약관상 별도 지급 <b>무과실 책임주의 (No-fault)</b><br>
+                                            <span class="text-[11px] text-indigo-700">※ 점주 과실 여부와 상관없이 구내사고 확인 시 지급</span>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-50">
+                                        <td class="p-3 font-semibold text-slate-900 bg-slate-50/50">2. 손님 100% 부주의 사고<br><span class="text-[10px] text-slate-400">(스마트폰 보며 헛디딤 등)</span></td>
+                                        <td class="p-3 text-rose-600 font-bold border-r border-slate-200">
+                                            보상비율 0% (보험사 면책 및 지급 거절)<br>
+                                            <span class="text-[11px] text-slate-500 font-normal">법률상 손해배상 책임 미성립으로 점주가 자비 합의 압박 받음</span>
+                                        </td>
+                                        <td class="p-3 bg-indigo-50/30 text-emerald-700 font-bold">
+                                            가입한도 내 100% 실비 전액 지급<br>
+                                            <span class="text-[11px] text-slate-600 font-normal">손님 과실이 100%라도 병원비 영수증 기준으로 전액 보상</span>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-50">
+                                        <td class="p-3 font-semibold text-slate-900 bg-slate-50/50">3. 쌍방 과실 시 보상 비율<br><span class="text-[10px] text-slate-400">(점주 60% vs 손님 40%)</span></td>
+                                        <td class="p-3 text-amber-700 font-semibold border-r border-slate-200">
+                                            과실상계 엄격 적용 (손해액의 60%만 지급)<br>
+                                            <span class="text-[11px] text-slate-500 font-normal">손님 과실비율 40%만큼 삭감되어 손님과 과실 분쟁 발생</span>
+                                        </td>
+                                        <td class="p-3 bg-indigo-50/30 text-indigo-900 font-bold">
+                                            과실상계 없음 (치료비 100% 전액 지급)<br>
+                                            <span class="text-[11px] text-slate-600 font-normal">과실비율을 따지지 않고 가입한도 내 치료비 전액 지급</span>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-50">
+                                        <td class="p-3 font-semibold text-slate-900 bg-slate-50/50">4. 보상 담보 항목</td>
+                                        <td class="p-3 text-slate-800 border-r border-slate-200">
+                                            <b>치료비 + 위자료 + 휴업손해 + 일실수익</b><br>
+                                            <span class="text-[11px] text-slate-500">법률상 민사 손해배상금 전체를 포괄 보상</span>
+                                        </td>
+                                        <td class="p-3 bg-indigo-50/30 text-slate-800">
+                                            <b>순수 직접 의료비 실비</b>에 한정<br>
+                                            <span class="text-[11px] text-slate-500">응급실·진료비·수술비·약제비 영수증 실손 보상 (위자료 제외)</span>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-50">
+                                        <td class="p-3 font-semibold text-slate-900 bg-slate-50/50">5. 대물 피해 보상<br><span class="text-[10px] text-slate-400">(손님 스마트폰/의류 파손)</span></td>
+                                        <td class="p-3 text-emerald-700 font-semibold border-r border-slate-200">
+                                            보상 가능 (대물 보상 한도 내)<br>
+                                            <span class="text-[11px] text-slate-500 font-normal">낙하물에 의한 손님 소지품, 의류 파손 보상 가능</span>
+                                        </td>
+                                        <td class="p-3 bg-indigo-50/30 text-rose-600 font-medium">
+                                            보상 불가 (면책)<br>
+                                            <span class="text-[11px] text-slate-500 font-normal">오직 사람의 신체 상해 치료비에만 국한 적용</span>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-50">
+                                        <td class="p-3 font-semibold text-slate-900 bg-slate-50/50">6. 자기부담금 (공제금액)</td>
+                                        <td class="p-3 text-slate-700 border-r border-slate-200">
+                                            사고당 <b>5만 ~ 10만 원</b> 공제 발생
+                                        </td>
+                                        <td class="p-3 bg-indigo-50/30 text-emerald-700 font-bold">
+                                            통상 <b>자기부담금 0원 (없음)</b>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-50">
+                                        <td class="p-3 font-semibold text-slate-900 bg-slate-50/50">7. 청구 및 처리 속도</td>
+                                        <td class="p-3 text-slate-700 border-r border-slate-200">
+                                            2주 ~ 4주 이상 (현장 실사, 과실 산정 필수)
+                                        </td>
+                                        <td class="p-3 bg-indigo-50/30 text-indigo-900 font-bold">
+                                            3일 ~ 5영업일 (영수증 접수 시 신속 지급)
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Interactive Scenario Tester: 시설배상 vs 구내치료비 실시간 시뮬레이션 -->
+                        <div class="bg-gradient-to-r from-slate-900 to-indigo-950 text-white rounded-xl p-4.5 mb-6">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                                <div>
+                                    <span class="text-[10px] bg-indigo-500 text-white font-bold px-2 py-0.5 rounded uppercase">인터랙티브 체험</span>
+                                    <h5 class="text-xs sm:text-sm font-bold text-white mt-1">🎯 사고 상황별 2개 특약 보상 결과 즉석 비교기</h5>
+                                </div>
+                                <span class="text-[11px] text-indigo-200">아래 3가지 대표 상황을 클릭해 보세요:</span>
+                            </div>
+
+                            <!-- Buttons to pick scenario -->
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-4">
+                                <button type="button" onclick="compareLiabilityScenarios('scenario1')" id="btn-scen-1" class="scen-btn active-scen text-left p-2.5 rounded-lg border border-indigo-400/40 bg-indigo-900/60 hover:bg-indigo-800/80 transition text-xs">
+                                    <span class="font-bold text-indigo-300 block mb-0.5">상황 1. 손님 100% 부주의</span>
+                                    <span class="text-[11px] text-slate-300">스마트폰 보며 걷다 발 헛디딤 (치료비 200만)</span>
+                                </button>
+                                <button type="button" onclick="compareLiabilityScenarios('scenario2')" id="btn-scen-2" class="scen-btn text-left p-2.5 rounded-lg border border-slate-700 bg-slate-800/60 hover:bg-slate-700/80 transition text-xs">
+                                    <span class="font-bold text-amber-300 block mb-0.5">상황 2. 쌍방 과실 50:50</span>
+                                    <span class="text-[11px] text-slate-300">물기 있는 바닥 + 손님 부주의 (치료비 300만)</span>
+                                </button>
+                                <button type="button" onclick="compareLiabilityScenarios('scenario3')" id="btn-scen-3" class="scen-btn text-left p-2.5 rounded-lg border border-slate-700 bg-slate-800/60 hover:bg-slate-700/80 transition text-xs">
+                                    <span class="font-bold text-rose-300 block mb-0.5">상황 3. 점주 100% 중과실</span>
+                                    <span class="text-[11px] text-slate-300">천장 조명 낙하로 뇌진탕+명품옷 훼손 (총 800만)</span>
+                                </button>
+                            </div>
+
+                            <!-- Scenario Display Result Box -->
+                            <div id="scenarioResultBox" class="bg-slate-800/90 rounded-xl p-4 border border-slate-700 text-xs space-y-3">
+                                <div class="flex items-center justify-between pb-2 border-b border-slate-700">
+                                    <span id="scenTitle" class="font-bold text-sm text-indigo-300">상황 1: 손님이 스마트폰 보며 걷다 발을 헛디뎌 발목 골절 (치료비 200만 원)</span>
+                                    <span id="scenBadge" class="bg-rose-500/20 text-rose-300 text-[10px] font-bold px-2 py-0.5 rounded border border-rose-500/30">점주 과실 0%</span>
+                                </div>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-[11px]">
+                                    <div class="bg-slate-900/80 p-3 rounded-lg border border-slate-700 space-y-1.5">
+                                        <div class="flex justify-between items-center text-slate-400 font-semibold">
+                                            <span>기본 시설소유자배상 처리 결과</span>
+                                            <span id="scenBasicPayout" class="text-rose-400 font-extrabold text-xs">보상금: 0원 (지급 거절)</span>
+                                        </div>
+                                        <p id="scenBasicDesc" class="text-slate-300 leading-relaxed">
+                                            매장 시설 하자가 없고 점주 과실이 0%이므로 법률상 손해배상 책임 부존재. 보험금 지급이 거절되어 손님이 "가게에서 다쳤는데 배 째라는 거냐"며 도의적 합의금 요구 및 악성 리뷰 테러 위기 직면.
+                                        </p>
+                                    </div>
+                                    <div class="bg-indigo-950/60 p-3 rounded-lg border border-indigo-700/50 space-y-1.5">
+                                        <div class="flex justify-between items-center text-indigo-300 font-semibold">
+                                            <span>구내배상책임(구내치료비) 처리 결과</span>
+                                            <span id="scenPremisePayout" class="text-emerald-400 font-extrabold text-xs">보상금: 200만 원 (100% 전액 지급)</span>
+                                        </div>
+                                        <p id="scenPremiseDesc" class="text-slate-200 leading-relaxed">
+                                            과실 유무를 일체 따지지 않고, 매장 구내 사고 사실과 병원비 영수증만으로 200만 원 실비 전액을 3영업일 내 즉각 지급. 점주 자비 지출 0원으로 고객 불만 완벽 해결.
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="pt-2 border-t border-slate-700/80 flex items-center justify-between text-[11px] text-amber-300">
+                                    <span id="scenTakeaway">💡 <b>핵심 포인트:</b> 점주 과실이 전혀 없는 사고에서는 기본 시설배상이 1원도 나오지 않으므로 구내치료비 특약이 절대적으로 필요합니다.</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Final Decision Framework Box -->
+                        <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-4 text-xs text-amber-950 space-y-2">
+                            <div class="flex items-center gap-2">
+                                <span class="text-base">💡</span>
+                                <span class="font-extrabold text-sm text-amber-900">결론: 시설소유배상과 구내배상책임의 실무 결합 공식</span>
+                            </div>
+                            <p class="leading-relaxed">
+                                <b>시설소유(관리)자배상책임</b>은 매장 붕괴·조명 낙하 등 점주 과실로 인한 <b>거액의 소송 및 영구장해·위자료·대물 피해를 막아주는 사업자의 '생존 방패'</b>입니다.<br>
+                                반면 <b>구내배상책임(구내치료비 특약)</b>은 손님 부주의로 일어나는 매장 내 자잘한 낙상·부상 사고에서 <b>고객과의 감정 소모, 악성 리뷰, 억울한 사비 합의금을 즉시 막아주는 '일상 완충재'</b>입니다.
+                            </p>
+                            <div class="bg-white p-2.5 rounded-lg border border-amber-200/80 font-semibold text-slate-800 flex items-center justify-between">
+                                <span>🛡️ 최적 설계 권장 조합:</span>
+                                <span class="text-indigo-700">기본 시설배상(대인 1억~3억 / 대물 1억) + 구내치료비 추가특약(1인당 300만~500만 원)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Real Claim Case Studies -->
+                    <div class="mb-6 space-y-3">
+                        <h4 class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-emerald-600 inline-block"></span>
+                            구내치료비 특약 실제 분쟁 및 보상 사례 3선
+                        </h4>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+                            <!-- Case A -->
+                            <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-2xs space-y-1.5">
+                                <div class="flex items-center justify-between pb-1.5 border-b border-slate-100">
+                                    <span class="font-bold text-slate-900">☕ 카페 계단 헛디딤 낙상</span>
+                                    <span class="text-[10px] bg-rose-100 text-rose-700 font-bold px-1.5 py-0.5 rounded">점주 과실 0%</span>
+                                </div>
+                                <p class="text-slate-600 text-[11px] leading-relaxed">
+                                    손님이 스마트폰을 보며 계단을 내려오다 발을 헛디뎌 발목 골절(치료비 210만 원). 계단 논슬립 및 조명 정상 설치로 점주 무과실. 기본 시설배상에서는 <b>지급 거절</b> 통보되었으나, <b>구내치료비 특약으로 210만 원 전액 지급</b>하여 고객 불만 해결.
+                                </p>
+                            </div>
+
+                            <!-- Case B -->
+                            <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-2xs space-y-1.5">
+                                <div class="flex items-center justify-between pb-1.5 border-b border-slate-100">
+                                    <span class="font-bold text-slate-900">🧒 식당 아동 테이블 부딪힘</span>
+                                    <span class="text-[10px] bg-amber-100 text-amber-800 font-bold px-1.5 py-0.5 rounded">과실 다툼 차단</span>
+                                </div>
+                                <p class="text-slate-600 text-[11px] leading-relaxed">
+                                    통로에서 뛰놀던 아이가 모서리에 부딪혀 치아 파절. 기본 배상에서는 "부모 과실 80%" 판정으로 50만 원만 보상 통보되어 소송 위기였으나, <b>구내치료비 특약(한도 300만)으로 치과 실비 265만 원 전액 지급</b>하여 원만 종결.
+                                </p>
+                            </div>
+
+                            <!-- Case C -->
+                            <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-2xs space-y-1.5">
+                                <div class="flex items-center justify-between pb-1.5 border-b border-slate-100">
+                                    <span class="font-bold text-slate-900">🏛️ 금감원 분쟁조정 결정례</span>
+                                    <span class="text-[10px] bg-indigo-100 text-indigo-700 font-bold px-1.5 py-0.5 rounded">직접청구 인용</span>
+                                </div>
+                                <p class="text-slate-600 text-[11px] leading-relaxed">
+                                    보험사가 "피해자가 점주에게 법적 소송을 걸지 않았다"며 치료비 지급을 거부했으나, 금감원은 <b>"구내사고 사실만 증명되면 점주의 법적 책임 여부와 무관하게 피해자 치료비 450만 원을 지급하라"</b>고 결정.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4 Decisive Advantages -->
+                    <div class="bg-slate-900 text-slate-200 p-4 rounded-xl text-xs">
+                        <span class="text-amber-400 font-bold block mb-2">💡 소상공인이 구내치료비 특약을 반드시 넣어야 하는 4대 장점</span>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[11px] leading-relaxed">
+                            <div class="bg-slate-800/80 p-2.5 rounded-lg border border-slate-700">
+                                <span class="text-emerald-400 font-bold block mb-0.5">1. 고객과의 감정 대립 및 리뷰 테러 원천 방어</span>
+                                <p class="text-slate-300">"누구 과실인지 따지자"며 손님과 싸울 필요 없이 "저희 보험 구내치료비로 바로 접수해 드리겠습니다"로 친절하게 응대 가능.</p>
+                            </div>
+                            <div class="bg-slate-800/80 p-2.5 rounded-lg border border-slate-700">
+                                <span class="text-sky-400 font-bold block mb-0.5">2. 억울한 사비 합의금 지출 방지</span>
+                                <p class="text-slate-300">점주 과실이 0%인 손님 부주의 사고라도 도의적 책임으로 수십~수백만 원을 자비로 물어주는 금전 손실을 완전히 막아줍니다.</p>
+                            </div>
+                            <div class="bg-slate-800/80 p-2.5 rounded-lg border border-slate-700">
+                                <span class="text-amber-400 font-bold block mb-0.5">3. 과실상계 없는 신속한 100% 실비 지급</span>
+                                <p class="text-slate-300">복잡한 과실 비율 산정이나 소송 없이 병원 영수증 제출만으로 3~5일 내에 신속하게 치료비가 전액 지급됩니다.</p>
+                            </div>
+                            <div class="bg-slate-800/80 p-2.5 rounded-lg border border-slate-700">
+                                <span class="text-purple-400 font-bold block mb-0.5">4. 월 3천 원대 최고의 가성비 안전망</span>
+                                <p class="text-slate-300">월 몇천 원 수준의 극히 적은 추가 비용으로 일상 영업 중 일어나는 고객 안전 사고의 95%를 실질적으로 해결합니다.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB: 가입 유도 타겟군 우선순위 & 실전 영업 스크립트 -->
+        <section id="tab-target" class="tab-content hidden space-y-6">
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs">
+                <!-- Header Banner -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-200 gap-3 mb-6">
+                    <div>
+                        <div class="flex items-center space-x-2 mb-1">
+                            <span class="bg-amber-100 text-amber-900 text-xs font-bold px-2.5 py-0.5 rounded border border-amber-300">실전 세일즈·컨설팅 가이드</span>
+                            <span class="text-xs text-slate-500">계약 체결율 극대화 전략</span>
+                        </div>
+                        <h2 class="text-lg font-bold text-slate-900">🎯 가입 유도 최적 타겟 상가군 우선순위 및 실전 상담 스크립트</h2>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                            "보험료가 아깝다", "의무보험이 아니라 안 든다", "불을 안 쓴다"고 방심하는 소상공인을 설득하기 위해, 위험도가 높고 니즈 환기가 가장 쉬운 4대 핵심 업종을 우선순위별로 공략합니다.
+                        </p>
+                    </div>
+                    <div class="shrink-0 bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-200 p-3 rounded-xl text-center">
+                        <span class="text-[11px] font-bold text-amber-900 block">핵심 클로징 킬러 카드</span>
+                        <span class="text-sm font-extrabold text-rose-600">구내치료비 + 대물10억</span>
+                    </div>
+                </div>
+
+                <!-- Priority Ranking Summary Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+                    <!-- Rank 1 -->
+                    <div class="border-2 border-rose-400 bg-rose-50/20 rounded-xl p-4 flex flex-col justify-between relative shadow-2xs">
+                        <span class="absolute -top-2.5 left-3 bg-rose-600 text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full shadow-xs">
+                            🥇 우선순위 1위 (최고 전환율)
+                        </span>
+                        <div>
+                            <div class="flex justify-between items-center mt-1 mb-2">
+                                <h3 class="font-black text-sm text-slate-900">1층 100㎡ 미만 소규모 외식업</h3>
+                                <span class="text-[10px] bg-rose-100 text-rose-800 font-bold px-1.5 py-0.5 rounded">위험도 99%</span>
+                            </div>
+                            <p class="text-[11px] text-slate-600 leading-normal mb-2">
+                                치킨호프, 삼겹살/곱창 구이, 중식, 분식 등 화기·기름 집중 취급 매장
+                            </p>
+                            <div class="bg-white p-2 rounded-lg border border-rose-200 text-[11px] space-y-1 text-slate-700">
+                                <div>• <b>사각지대:</b> 1층 30평 미만 법적 비의무</div>
+                                <div>• <b>공략 무기:</b> 닥트 화재 확산 + 음식물배상</div>
+                            </div>
+                        </div>
+                        <button onclick="selectScript('food')" class="mt-3 w-full bg-rose-600 hover:bg-rose-700 text-white font-bold py-1.5 rounded-lg text-xs transition">
+                            상담 스크립트 보기 ➤
+                        </button>
+                    </div>
+
+                    <!-- Rank 2 -->
+                    <div class="border-2 border-amber-400 bg-amber-50/20 rounded-xl p-4 flex flex-col justify-between relative shadow-2xs">
+                        <span class="absolute -top-2.5 left-3 bg-amber-600 text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full shadow-xs">
+                            🥈 우선순위 2위 (방심 역공)
+                        </span>
+                        <div>
+                            <div class="flex justify-between items-center mt-1 mb-2">
+                                <h3 class="font-black text-sm text-slate-900">1층 의류·소매점 & 미용실</h3>
+                                <span class="text-[10px] bg-amber-100 text-amber-800 font-bold px-1.5 py-0.5 rounded">방심도 1위</span>
+                            </div>
+                            <p class="text-[11px] text-slate-600 leading-normal mb-2">
+                                의류 매장, 신발/잡화, 미용실, 네일샵 등 "불 안 쓰는 매장"
+                            </p>
+                            <div class="bg-white p-2 rounded-lg border border-amber-200 text-[11px] space-y-1 text-slate-700">
+                                <div>• <b>착각:</b> "불 안 써서 화재보험 불필요"</div>
+                                <div>• <b>공략 무기:</b> 심야 전기누전 + 바닥 낙상사고</div>
+                            </div>
+                        </div>
+                        <button onclick="selectScript('retail')" class="mt-3 w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-1.5 rounded-lg text-xs transition">
+                            상담 스크립트 보기 ➤
+                        </button>
+                    </div>
+
+                    <!-- Rank 3 -->
+                    <div class="border-2 border-indigo-400 bg-indigo-50/20 rounded-xl p-4 flex flex-col justify-between relative shadow-2xs">
+                        <span class="absolute -top-2.5 left-3 bg-indigo-600 text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full shadow-xs">
+                            🥉 우선순위 3위 (구내치료비 특화)
+                        </span>
+                        <div>
+                            <div class="flex justify-between items-center mt-1 mb-2">
+                                <h3 class="font-black text-sm text-slate-900">지하·복층 카페 & 베이커리</h3>
+                                <span class="text-[10px] bg-indigo-100 text-indigo-800 font-bold px-1.5 py-0.5 rounded">민원 빈발</span>
+                            </div>
+                            <p class="text-[11px] text-slate-600 leading-normal mb-2">
+                                지하 66㎡ 미만 비의무 카페, 2층 디저트 전문점, 브런치 카페
+                            </p>
+                            <div class="bg-white p-2 rounded-lg border border-indigo-200 text-[11px] space-y-1 text-slate-700">
+                                <div>• <b>약점:</b> 계단 낙상 사고 압도적 다발</div>
+                                <div>• <b>공략 무기:</b> 구내치료비 특약 (리뷰 테러 방어)</div>
+                            </div>
+                        </div>
+                        <button onclick="selectScript('cafe')" class="mt-3 w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-1.5 rounded-lg text-xs transition">
+                            상담 스크립트 보기 ➤
+                        </button>
+                    </div>
+
+                    <!-- Rank 4 -->
+                    <div class="border-2 border-slate-400 bg-slate-50 rounded-xl p-4 flex flex-col justify-between relative shadow-2xs">
+                        <span class="absolute -top-2.5 left-3 bg-slate-800 text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full shadow-xs">
+                            🎖️ 우선순위 4위 (고액 구상권 방어)
+                        </span>
+                        <div>
+                            <div class="flex justify-between items-center mt-1 mb-2">
+                                <h3 class="font-black text-sm text-slate-900">복합상가 세입자 (학원·병원 인접)</h3>
+                                <span class="text-[10px] bg-slate-200 text-slate-800 font-bold px-1.5 py-0.5 rounded">배상액 수억</span>
+                            </div>
+                            <p class="text-[11px] text-slate-600 leading-normal mb-2">
+                                2층 이상에 병원, 학원, 독서실이 위치한 상가 내 임차 점포
+                            </p>
+                            <div class="bg-white p-2 rounded-lg border border-slate-300 text-[11px] space-y-1 text-slate-700">
+                                <div>• <b>위험:</b> 소화수 침수 및 유독가스 대피 배상</div>
+                                <div>• <b>공략 무기:</b> 화재배상(대물10억) + 임차자배상</div>
+                            </div>
+                        </div>
+                        <button onclick="selectScript('complex')" class="mt-3 w-full bg-slate-800 hover:bg-slate-900 text-white font-bold py-1.5 rounded-lg text-xs transition">
+                            상담 스크립트 보기 ➤
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Interactive Script Display Box -->
+                <div class="bg-slate-900 text-white rounded-2xl p-5 sm:p-6 border border-slate-800 shadow-sm">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-slate-800 gap-2 mb-4">
+                        <div class="flex items-center space-x-2">
+                            <span id="scriptBadge" class="bg-rose-600 text-white text-xs font-extrabold px-2.5 py-0.5 rounded">
+                                우선순위 1위 스크립트
+                            </span>
+                            <h3 id="scriptTitle" class="text-sm sm:text-base font-bold text-amber-300">
+                                1층 소규모 외식업 (치킨·고깃집) 사장님 맞춤 화법
+                            </h3>
+                        </div>
+                        <button onclick="copyCurrentScript()" class="bg-slate-800 hover:bg-slate-700 text-amber-300 hover:text-white px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-700 transition flex items-center gap-1.5 shrink-0">
+                            <span>📋 이 스크립트 복사하기</span>
+                        </button>
+                    </div>
+
+                    <!-- Script Stages Accordion/Steps -->
+                    <div id="scriptContentBox" class="space-y-4 text-xs sm:text-sm leading-relaxed">
+                        <!-- Injected by JS -->
+                    </div>
+                </div>
+
+                <!-- Field Battle Card: 고객의 3대 거절 핑계 즉각 반박 화법 (Objection Handling) -->
+                <div class="mt-8 bg-gradient-to-br from-amber-50/50 via-white to-orange-50/30 border-2 border-amber-300 rounded-2xl p-5 sm:p-6 shadow-2xs">
+                    <div class="flex items-center gap-2 mb-3 pb-3 border-b border-amber-200">
+                        <span class="w-8 h-8 rounded-lg bg-amber-500 text-white flex items-center justify-center font-bold text-base shadow-xs">🛡️</span>
+                        <div>
+                            <h3 class="text-sm sm:text-base font-extrabold text-slate-900">현장 필살기: 소상공인 3대 거절 핑계 '즉각 반박' 클로징 화법</h3>
+                            <p class="text-xs text-slate-600">점주가 가장 많이 꺼내는 핑계 3가지를 듣는 즉시 법적 근거로 역전시키는 반론 매뉴얼</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+                        <!-- Objection 1 -->
+                        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs flex flex-col justify-between">
+                            <div>
+                                <div class="bg-rose-100 text-rose-800 font-bold px-2 py-1 rounded text-[11px] mb-2 flex items-center gap-1">
+                                    <span>❌ 점주 핑계 1</span>
+                                    <span>"건물주가 화재보험 들었대요."</span>
+                                </div>
+                                <h4 class="font-bold text-slate-900 mb-1.5 text-xs">💡 반박 화법: 상법 제682조 보험자대위</h4>
+                                <p class="text-slate-600 text-[11px] leading-relaxed mb-3">
+                                    "사장님, 건물주가 든 보험은 <b>건물주를 위한 보험이지 사장님을 지켜주는 보험이 아닙니다!</b> 불이 나면 건물주 보험사가 건물주에게 먼저 수리비를 준 뒤, 원인을 제공한 사장님께 <b>상법 제682조에 따라 전액 구상권 소송</b>을 겁니다. 세입자가 원상복구 무과실을 증명 못 하면 전액 빚더미에 앉습니다. 그래서 사장님 명의의 <b>[임차자배상책임]</b>이 필수입니다."
+                                </p>
+                            </div>
+                            <span class="text-[10px] text-indigo-700 font-bold bg-indigo-50 p-1.5 rounded border border-indigo-100">
+                                📌 키워드: "건물주 보험사는 사장님께 소송 겁니다"
+                            </span>
+                        </div>
+
+                        <!-- Objection 2 -->
+                        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs flex flex-col justify-between">
+                            <div>
+                                <div class="bg-amber-100 text-amber-900 font-bold px-2 py-1 rounded text-[11px] mb-2 flex items-center gap-1">
+                                    <span>❌ 점주 핑계 2</span>
+                                    <span>"우린 불 안 쓰는 옷가게/미용실이에요."</span>
+                                </div>
+                                <h4 class="font-bold text-slate-900 mb-1.5 text-xs">💡 반박 화법: 서울중앙지법 70% 배상 판례</h4>
+                                <p class="text-slate-600 text-[11px] leading-relaxed mb-3">
+                                    "사장님, 소방청 통계상 <b>상가 화재 1위 원인은 가스불이 아니라 심야 벽면 콘센트 누전(트래킹 현상)</b>입니다. 실제 서울 1층 옷가게에서 밤새 누전으로 불이 번져 이웃 매장 3곳이 탔는데, 법원에서 <b>'불을 안 쓰는 가게라도 관리자 과실 70%(2억 8,700만 원)를 물어내라'</b>고 판결했습니다. 누전은 업종을 가리지 않습니다."
+                                </p>
+                            </div>
+                            <span class="text-[10px] text-amber-800 font-bold bg-amber-50 p-1.5 rounded border border-amber-200">
+                                📌 키워드: "화재 1위는 불이 아닌 심야 콘센트 누전"
+                            </span>
+                        </div>
+
+                        <!-- Objection 3 -->
+                        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs flex flex-col justify-between">
+                            <div>
+                                <div class="bg-sky-100 text-sky-900 font-bold px-2 py-1 rounded text-[11px] mb-2 flex items-center gap-1">
+                                    <span>❌ 점주 핑계 3</span>
+                                    <span>"장사도 안 되는데 월 몇만 원도 아까워요."</span>
+                                </div>
+                                <h4 class="font-bold text-slate-900 mb-1.5 text-xs">💡 반박 화법: 구내치료비 가성비 & 300원 비교</h4>
+                                <p class="text-slate-600 text-[11px] leading-relaxed mb-3">
+                                    "사장님, 하루 커피 한 모금 값인 <b>하루 1,000원(월 3만 원)</b>입니다. 이걸 아끼시려다가, 손님이 매장 바닥에서 헛디뎌 넘어져서 병원비 300만 원 요구하고 배 째라고 악성 리뷰 남기면 몇 달 치 순이익이 날아갑니다. 저희가 넣어드리는 <b>[구내치료비 특약]</b>은 손님 100% 부주의 사고라도 병원비 영수증만으로 보험사에서 전액 지급해 사장님 사비를 완벽히 지켜드립니다."
+                                </p>
+                            </div>
+                            <span class="text-[10px] text-emerald-800 font-bold bg-emerald-50 p-1.5 rounded border border-emerald-200">
+                                📌 키워드: "하루 1천 원으로 300만 원 사비 지출 & 악성리뷰 방어"
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 4: 맞춤 진단 & 비례보상 계산기 -->
+        <section id="tab4" class="tab-content hidden space-y-6">
+            <!-- Part A: Interactive Store Risk & Rider Recommender -->
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs">
+                <div class="flex items-center justify-between mb-2">
+                    <h2 class="text-lg font-bold text-slate-900">📌 Section 4-A. 사업장 맞춤 위험도 및 특약 설계 진단기</h2>
+                    <span class="bg-amber-100 text-amber-800 text-xs font-semibold px-2.5 py-1 rounded-full">실시간 진단</span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-600 mb-6">
+                    사업장의 업종, 면적, 층수, 임차 여부를 입력하면 법적 의무 해당 여부와 필수 조합 특약을 자동으로 도출해 드립니다.
+                </p>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Form Controls -->
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">1. 업종 선택</label>
+                            <select id="diagBizType" onchange="runDiagnosis()" class="w-full text-xs p-2.5 bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-slate-800">
+                                <option value="food">일반/휴게 음식점·카페</option>
+                                <option value="retail">의류·잡화·도소매 매장</option>
+                                <option value="beauty">미용실·뷰티·일반서비스</option>
+                                <option value="office">일반 사무실·학원</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">2. 영업장 바닥면적 (㎡)</label>
+                            <input type="number" id="diagArea" value="82" oninput="runDiagnosis()" class="w-full text-xs p-2.5 bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-slate-800" placeholder="예: 82">
+                            <span class="text-[10px] text-slate-400 mt-1 block">* 100㎡ 기준 (약 30평)</span>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">3. 점포 입점 층수</label>
+                            <select id="diagFloor" onchange="runDiagnosis()" class="w-full text-xs p-2.5 bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-slate-800">
+                                <option value="1f">지상 1층</option>
+                                <option value="2f">지상 2층 이상</option>
+                                <option value="b1">지하층</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">4. 점포 소유 형태</label>
+                            <select id="diagOwnership" onchange="runDiagnosis()" class="w-full text-xs p-2.5 bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-slate-800">
+                                <option value="tenant">임차인 (세입자)</option>
+                                <option value="owner">자가 (건물주 직접 영업)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Diagnosis Output Display -->
+                    <div class="lg:col-span-2 border border-slate-200 rounded-xl p-5 bg-white flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between pb-3 border-b border-slate-200 mb-4">
+                                <span class="text-xs font-bold text-slate-500">진단 결과 보고서</span>
+                                <span id="diagStatusBadge" class="bg-rose-100 text-rose-700 text-xs font-extrabold px-3 py-1 rounded-full border border-rose-200">
+                                    비의무 일반상가 (안전 사각지대)
+                                </span>
+                            </div>
+
+                            <div class="space-y-4">
+                                <div>
+                                    <h4 class="text-xs font-bold text-slate-500 uppercase">법적 규제 및 위협 상태</h4>
+                                    <p id="diagLegalSummary" class="text-sm font-bold text-slate-900 mt-1">
+                                        법적 강제성은 없으나 화재 사고 시 100% 자력 배상 책임을 지게 되므로 자발적 특약 구성이 시급합니다.
+                                    </p>
+                                </div>
+
+                                <div>
+                                    <h4 class="text-xs font-bold text-slate-500 uppercase mb-2">추천 필수 배상책임 특약 포트폴리오</h4>
+                                    <div id="diagRiderList" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                        <!-- Injected by JS -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3 bg-indigo-50/60 p-3 rounded-xl border border-indigo-100">
+                            <div class="text-xs text-indigo-900">
+                                <span class="font-bold">✨ Gemini AI 심층 시뮬레이션:</span>
+                                <span class="text-indigo-700 block text-[11px]">현재 입력 조건에서 화재 발생 시 예상 손실과 구상권 규모를 AI로 계산해보세요.</span>
+                            </div>
+                            <button onclick="triggerAiSimFromDiagnosis()" class="w-full sm:w-auto shrink-0 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs px-4 py-2.5 rounded-lg shadow-xs transition-all flex items-center justify-center gap-1.5">
+                                <span>🔥 AI 화재 손해 시나리오 생성</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Part B: Interactive Under-Insurance Calculator -->
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs">
+                <div class="flex items-center justify-between mb-2">
+                    <h2 class="text-lg font-bold text-slate-900">📌 Section 4-B. 임차자배상책임 비례보상(Under-insurance) 실시간 시뮬레이터</h2>
+                    <span class="bg-rose-100 text-rose-800 text-xs font-semibold px-2.5 py-1 rounded-full">약관 검증</span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-600 mb-6">
+                    보험료 절감을 위해 임차 목적물의 실제 가치보다 보상한도를 낮게 설정하면 약관상 비례보상 공식에 의해 실손해액의 일부만 지급되어 큰 자부담이 발생합니다.
+                </p>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                    <!-- Calculator Inputs -->
+                    <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 space-y-5">
+                        <div>
+                            <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
+                                <span>임차 건물 평가액 (보험가액)</span>
+                                <span id="valValText" class="text-slate-900 font-extrabold">4억 원</span>
+                            </div>
+                            <input type="range" id="inputValuation" min="1" max="10" value="4" step="0.5" oninput="calcUnderInsurance()" class="w-full accent-slate-800">
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
+                                <span>가입한 보상한도액</span>
+                                <span id="valLimitText" class="text-amber-700 font-extrabold">2억 원 (50% 가입)</span>
+                            </div>
+                            <input type="range" id="inputLimit" min="0.5" max="10" value="2" step="0.5" oninput="calcUnderInsurance()" class="w-full accent-amber-600">
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
+                                <span>화재 발생 시 실손해액</span>
+                                <span id="valLossText" class="text-rose-600 font-extrabold">1억 원</span>
+                            </div>
+                            <input type="range" id="inputLoss" min="0.5" max="10" value="1" step="0.5" oninput="calcUnderInsurance()" class="w-full accent-rose-600">
+                        </div>
+
+                        <div class="bg-white p-3 rounded-lg text-[11px] text-slate-600 border border-slate-200 font-mono">
+                            지급 보험금 = 손해액 × (보상한도액 ÷ 건물 평가액)
+                        </div>
+                    </div>
+
+                    <!-- Calculator Results Visual -->
+                    <div class="bg-slate-900 text-white p-6 rounded-xl space-y-6">
+                        <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider">보험금 지급 예상 결과</h3>
+
+                        <div class="grid grid-cols-2 gap-4 text-center">
+                            <div class="bg-slate-800 p-4 rounded-lg border border-slate-700">
+                                <span class="text-[11px] text-slate-400 block mb-1">보험사 지급 보험금</span>
+                                <span id="resPayout" class="text-2xl font-extrabold text-emerald-400">5,000만 원</span>
+                            </div>
+
+                            <div class="bg-slate-800 p-4 rounded-lg border border-slate-700">
+                                <span class="text-[11px] text-slate-400 block mb-1">사업자 자비 부담금</span>
+                                <span id="resSelfPay" class="text-2xl font-extrabold text-rose-400">5,000만 원</span>
+                            </div>
+                        </div>
+
+                        <!-- Progress visual -->
+                        <div>
+                            <div class="flex justify-between text-xs text-slate-300 mb-1">
+                                <span>보상 비율</span>
+                                <span id="resRatioText" class="font-bold text-amber-400">50% 보상</span>
+                            </div>
+                            <div class="w-full bg-slate-800 h-3 rounded-full overflow-hidden flex">
+                                <div id="barPayout" class="bg-emerald-500 h-full" style="width: 50%;"></div>
+                                <div id="barSelf" class="bg-rose-500 h-full" style="width: 50%;"></div>
+                            </div>
+                        </div>
+
+                        <p id="calcWarningText" class="text-xs text-amber-300/90 leading-relaxed bg-amber-950/40 p-3 rounded-lg border border-amber-800/40">
+                            ⚠️ 건물 평가액 대비 가입 금액이 부족하여 50%의 자부담 손실이 발생합니다! 임차자배상책임은 반드시 100% 전부보험으로 가입하세요.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 5: Gemini AI 손해진단 & 시뮬레이터 -->
+        <section id="tab5" class="tab-content hidden space-y-6">
+            <!-- Header Banner -->
+            <div class="bg-gradient-to-r from-indigo-900 via-slate-900 to-slate-900 text-white p-6 rounded-2xl shadow-md border border-indigo-800/50">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <div class="flex items-center space-x-2 mb-2">
+                            <span class="bg-indigo-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">Gemini 3 Flash & TTS</span>
+                            <span class="text-xs text-indigo-200">손해사정 & 화재법률 특화 AI 솔루션</span>
+                        </div>
+                        <h2 class="text-xl sm:text-2xl font-bold">AI 화재 리스크 시뮬레이터 & 실시간 전문 법률 상담</h2>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1 max-w-2xl">
+                            실화책임법, 대법원 판례, 임차자 구상권, 비례보상 약관, 그리고 구내치료비 특약 무과실 원칙을 기반으로 사업장에 최적화된 리스크 진단을 실시간 제공합니다.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 shrink-0">
+                        <button onclick="switchAiSubTab('sim')" id="subtab-btn-sim" class="px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-indigo-600 text-white shadow-xs border border-indigo-400/30 transition-all">
+                            📊 가상사고 시뮬레이터
+                        </button>
+                        <button onclick="switchAiSubTab('chat')" id="subtab-btn-chat" class="px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-slate-800 text-slate-300 hover:text-white border border-slate-700 transition-all">
+                            💬 1:1 법률·손사 챗봇 & 음성
+                        </button>
+                        <button onclick="switchAiSubTab('policy')" id="subtab-btn-policy" class="px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-slate-800 text-slate-300 hover:text-white border border-slate-700 transition-all">
+                            🔍 증권 보장공백 진단
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI SUB-PANEL 1: Fire Disaster Scenario Simulator -->
+            <div id="ai-panel-sim" class="ai-subpanel space-y-6">
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-200">
+                        <div>
+                            <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                                <span>🔥 사업장 맞춤 가상 화재사고 및 배상청구 시나리오</span>
+                            </h3>
+                            <p class="text-xs text-slate-500 mt-0.5">내 점포에서 화재 발생 시 이웃 상가, 건물주 보험사, 사법 당국으로부터 청구될 실제 손해액을 산출합니다.</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs text-slate-500">진단 설정 연동:</span>
+                            <span id="simSummaryBadge" class="text-xs font-bold bg-slate-100 text-slate-800 px-2.5 py-1 rounded-md border border-slate-300">음식점 (82㎡ / 1층 / 세입자)</span>
+                        </div>
+                    </div>
+
+                    <!-- Scenario Preset Buttons -->
+                    <div class="mb-4">
+                        <span class="text-[11px] font-bold text-slate-500 block mb-1.5">⚡ 빠른 대표 사고 프리셋 적용:</span>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="applySimPreset('chicken')" class="text-xs bg-rose-50 hover:bg-rose-100 text-rose-800 font-semibold px-2.5 py-1 rounded-lg border border-rose-200 transition">
+                                🍗 치킨호프 튀김기 과열 & 덕트 연소
+                            </button>
+                            <button onclick="applySimPreset('bbq')" class="text-xs bg-amber-50 hover:bg-amber-100 text-amber-800 font-semibold px-2.5 py-1 rounded-lg border border-amber-200 transition">
+                                🥩 고깃집 숯불 배기닥트 화재
+                            </button>
+                            <button onclick="applySimPreset('clothing')" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold px-2.5 py-1 rounded-lg border border-slate-300 transition">
+                                👗 의류점 야간 분전반 누전
+                            </button>
+                            <button onclick="applySimPreset('cafe')" class="text-xs bg-sky-50 hover:bg-sky-100 text-sky-800 font-semibold px-2.5 py-1 rounded-lg border border-sky-200 transition">
+                                ☕ 지하 카페 전열기 & 소화수 침수
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Custom parameters for simulation -->
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-xs mb-5">
+                        <div>
+                            <label class="block font-semibold text-slate-700 mb-1">인접 점포 유형</label>
+                            <select id="simNeighborType" class="w-full p-2 bg-white border border-slate-300 rounded-lg">
+                                <option value="retail_clothing">좌우 의류점/잡화점 (고가 재고 다수)</option>
+                                <option value="academy_clinic">위층 독서실/학원/의원 (인명 대피·그을음)</option>
+                                <option value="dense_restaurant">양옆 고깃집/주점 (연쇄 연소 위험)</option>
+                                <option value="office">일반 사무실 (기자재 및 전산 피해)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block font-semibold text-slate-700 mb-1">예상 발화 원인</label>
+                            <select id="simIgnitionCause" class="w-full p-2 bg-white border border-slate-300 rounded-lg">
+                                <option value="cooking_oil">조리 튀김기 기름 과열 및 덕트 연소 (실화)</option>
+                                <option value="electrical_short">노후 분전반 누전/합선 화재</option>
+                                <option value="gas_leak">LPG/도시가스 배관 미세 누출 폭발</option>
+                                <option value="heater_careless">영업 후 난방기구/전열기 미차단</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block font-semibold text-slate-700 mb-1">현재 가입 화재보험 상태</label>
+                            <select id="simCurrentInsurance" class="w-full p-2 bg-white border border-slate-300 rounded-lg">
+                                <option value="none">❌ 완전 무보험 (법적 비의무 업소)</option>
+                                <option value="underinsured">⚠️ 건물 일부보험 (평가액 50%만 가입)</option>
+                                <option value="basic_fire_only">⚠️ 기본 화재만 가입 (배상특약 누락)</option>
+                                <option value="full_pack">✅ 배상책임 풀패키지 (대물 10억 / 임차 100%)</option>
+                            </select>
+                        </div>
+                        <div class="flex items-end">
+                            <button onclick="runAiScenarioSimulation()" id="btnRunSim" class="w-full bg-slate-900 hover:bg-indigo-900 text-white font-bold p-2.5 rounded-lg transition-all shadow-xs flex items-center justify-center gap-2">
+                                <span id="simBtnIcon">⚡</span>
+                                <span id="simBtnText">AI 정밀 시뮬레이션 실행</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Output Area -->
+                    <div id="simResultContainer" class="relative min-h-[220px] bg-slate-900 text-slate-100 rounded-xl p-5 border border-slate-800">
+                        <div id="simEmptyState" class="flex flex-col items-center justify-center py-12 text-center">
+                            <div class="w-12 h-12 rounded-full bg-slate-800 flex items-center justify-center text-2xl mb-3">🔥</div>
+                            <h4 class="text-sm font-bold text-slate-200">위 조건으로 가상 사고 시뮬레이션을 시작하세요</h4>
+                            <p class="text-xs text-slate-400 mt-1 max-w-md">Gemini AI가 실화책임법상 배상 비율, 건물주 보험사 구상권 규모, 이웃 점포 영업손실 청구액 및 형사 벌금형 여부를 3초 내로 정밀 산출합니다.</p>
+                        </div>
+
+                        <div id="simLoadingState" class="hidden flex flex-col items-center justify-center py-12 text-center">
+                            <div class="w-10 h-10 border-4 border-indigo-400 border-t-transparent rounded-full animate-spin mb-3"></div>
+                            <h4 class="text-sm font-bold text-indigo-300">Gemini 3 Flash가 대법원 판례 및 손해사정 산식을 계산 중입니다...</h4>
+                            <p class="text-xs text-slate-400 mt-1">발화 경로 분석 → 연소 피해 산정 → 상법 제682조 구상권 대입 중</p>
+                        </div>
+
+                        <div id="simReportContent" class="hidden text-xs sm:text-sm leading-relaxed space-y-4">
+                            <!-- Injected by JS -->
+                        </div>
+
+                        <!-- Action Bar on completion -->
+                        <div id="simActionBar" class="hidden mt-4 pt-3 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-[11px] text-slate-400">※ 본 시뮬레이션은 손해보험 표준약관 및 현행 실화책임법 기준 예측치입니다.</span>
+                            <button onclick="copySimulationResult()" class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white px-3 py-1.5 rounded border border-slate-700 transition flex items-center gap-1">
+                                📋 시뮬레이션 리포트 복사
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI SUB-PANEL 2: 1:1 Fire Insurance & Legal Chatbot with Voice -->
+            <div id="ai-panel-chat" class="ai-subpanel hidden space-y-6">
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden flex flex-col h-[650px]">
+                    <!-- Chat Header -->
+                    <div class="bg-slate-900 text-white p-4 flex items-center justify-between">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-9 h-9 rounded-full bg-indigo-600 flex items-center justify-center font-bold text-base shadow-xs">
+                                ⚖️
+                            </div>
+                            <div>
+                                <h3 class="text-sm font-bold flex items-center gap-2">
+                                    <span>상가 화재보험 전문 손해사정 & 법률 AI 어드바이저</span>
+                                    <span class="bg-emerald-500/20 text-emerald-400 text-[10px] px-2 py-0.5 rounded-full border border-emerald-500/30">온라인</span>
+                                </h3>
+                                <p class="text-[11px] text-slate-400">대법원 2012다86895 판결 및 구내치료비 특약 완벽 학습</p>
+                            </div>
+                        </div>
+                        <button onclick="clearChatHistory()" class="text-xs text-slate-400 hover:text-slate-200 px-2 py-1 rounded bg-slate-800">
+                            대화 초기화
+                        </button>
+                    </div>
+
+                    <!-- Quick Preset Chips -->
+                    <div class="p-3 bg-slate-50 border-b border-slate-200 overflow-x-auto flex gap-2 custom-scrollbar">
+                        <button onclick="askPreset('시설소유배상책임과 구내배상책임의 핵심 차이점이 무엇이고 둘 다 가입해야 하는 이유가 뭔가요?')" class="shrink-0 text-[11px] bg-emerald-50 hover:bg-emerald-100 text-emerald-900 font-semibold px-3 py-1.5 rounded-full border border-emerald-300 shadow-2xs transition">
+                            ⚖️ 시설소유배상 vs 구내배상책임 차이점과 동시 가입 이유
+                        </button>
+                        <button onclick="askPreset('손님이 스마트폰 보다가 매장 계단에서 헛디뎌 다쳤는데, 구내치료비 특약이 있으면 매장 과실이 없어도 치료비가 나오나요?')" class="shrink-0 text-[11px] bg-indigo-50 hover:bg-indigo-100 text-indigo-900 font-semibold px-3 py-1.5 rounded-full border border-indigo-300 shadow-2xs transition">
+                            🩹 손님 100% 부주의 사고도 구내치료비로 보장되나요?
+                        </button>
+                        <button onclick="askPreset('건물주가 건물 화재보험에 들었는데 세입자가 따로 화재보험이나 임차자배상책임을 들어야 하나요?')" class="shrink-0 text-[11px] bg-white hover:bg-slate-100 text-slate-700 px-3 py-1.5 rounded-full border border-slate-300 shadow-2xs transition">
+                            🏢 건물주 보험 있는데 세입자도 필수인가요?
+                        </button>
+                        <button onclick="askPreset('튀김 기름 과열로 불이 나서 이웃 점포 2곳에 불이 번졌습니다. 실화책임법상 몇 %나 배상해야 하나요?')" class="shrink-0 text-[11px] bg-white hover:bg-slate-100 text-slate-700 px-3 py-1.5 rounded-full border border-slate-300 shadow-2xs transition">
+                            🔥 이웃 점포 연소 피해 시 배상 책임 비율은?
+                        </button>
+                        <button onclick="askPreset('소방차 물(소화수) 때문에 아래층 점포 고가 전자기기가 침수 피해를 입었습니다. 이것도 화재배상특약으로 보장되나요?')" class="shrink-0 text-[11px] bg-white hover:bg-slate-100 text-slate-700 px-3 py-1.5 rounded-full border border-slate-300 shadow-2xs transition">
+                            🚒 소방수 누수 피해도 화재배상으로 보장되나요?
+                        </button>
+                    </div>
+
+                    <!-- Messages Log -->
+                    <div id="chatMessages" class="flex-1 p-4 overflow-y-auto space-y-4 bg-slate-100/60 custom-scrollbar">
+                        <!-- Initial Greeting -->
+                        <div class="flex items-start gap-2.5">
+                            <div class="w-8 h-8 rounded-full bg-indigo-600 text-white flex items-center justify-center shrink-0 text-xs font-bold">AI</div>
+                            <div class="bg-white p-3.5 rounded-2xl rounded-tl-none border border-slate-200 shadow-2xs max-w-xl text-xs sm:text-sm text-slate-800 leading-relaxed">
+                                안녕하세요! <b>일반상가 화재보험 및 배상책임 전문 AI 어드바이저</b>입니다.<br><br>
+                                실화책임법에 따른 이웃 점포 배상 의무, 건물주 화재보험사의 구상권 소송 방어, 임차자배상책임 비례보상 약관, 그리고 <b>손님 부주의 사고를 100% 무과실 실비 보상하는 구내치료비 특약</b>에 대해 무엇이든 편하게 질문해 주세요.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Chat Input Area -->
+                    <div class="p-3 bg-white border-t border-slate-200">
+                        <form onsubmit="handleChatSubmit(event)" class="flex gap-2">
+                            <input type="text" id="chatInput" placeholder="예: 매장 바닥 물기에 손님이 미끄러졌을 때 기본 시설배상과 구내치료비 보상 차이가 뭔가요?" class="flex-1 text-xs sm:text-sm px-3.5 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-600 focus:outline-hidden">
+                            <button type="submit" id="btnChatSend" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow-xs transition shrink-0 flex items-center gap-1">
+                                <span>전송</span>
+                                <span>➤</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI SUB-PANEL 3: Policy Gap Diagnostic -->
+            <div id="ai-panel-policy" class="ai-subpanel hidden space-y-6">
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs">
+                    <div class="mb-4 pb-3 border-b border-slate-200">
+                        <h3 class="text-base font-bold text-slate-900">🔍 가입 중인 화재보험 증권 / 가입내역 보장 공백 AI 진단</h3>
+                        <p class="text-xs text-slate-500 mt-1">현재 가입되어 있거나 견적 받은 보험 증권의 담보 항목과 가입 금액을 입력하면, 치명적인 보장 누락과 감액 위험을 즉시 진단합니다.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <!-- Input column -->
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <label class="text-xs font-bold text-slate-700">증권 내역 또는 가입 현황 입력</label>
+                                <div class="flex gap-1.5 text-[11px]">
+                                    <button onclick="fillPolicySample('basic')" class="text-indigo-600 hover:underline">샘플1(위험 세입자형)</button>
+                                    <span class="text-slate-300">|</span>
+                                    <button onclick="fillPolicySample('restaurant')" class="text-indigo-600 hover:underline">샘플2(일부보험 음식점)</button>
+                                    <span class="text-slate-300">|</span>
+                                    <button onclick="fillPolicySample('complete')" class="text-indigo-600 hover:underline">샘플3(완비형)</button>
+                                </div>
+                            </div>
+                            <textarea id="policyInputText" rows="9" placeholder="예시:&#10;- 매장 면적: 85㎡ (1층 음식점, 세입자)&#10;- 시설집기: 4,000만 원&#10;- 화재배상책임: 대인 1억 / 대물 1억&#10;- 임차자배상책임: 미가입&#10;- 시설소유자배상: 가입 (1억)&#10;- 구내치료비 특약: 미가입" class="w-full text-xs p-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-600 font-mono leading-relaxed"></textarea>
+
+                            <button onclick="diagnosePolicyWithAi()" id="btnDiagnosePolicy" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2.5 rounded-xl text-xs sm:text-sm shadow-xs transition flex items-center justify-center gap-2">
+                                <span>⚡ AI 보장 공백 정밀 진단 실행</span>
+                            </button>
+                        </div>
+
+                        <!-- Diagnosis Output Result -->
+                        <div id="policyDiagResultBox" class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs sm:text-sm text-slate-700 flex flex-col justify-between min-h-[250px]">
+                            <div id="policyDiagEmpty" class="my-auto text-center py-8">
+                                <span class="text-3xl block mb-2">📑</span>
+                                <p class="text-xs font-bold text-slate-600">증권 내용을 입력하고 진단 버튼을 눌러주세요.</p>
+                                <p class="text-[11px] text-slate-400 mt-1">대인/대물 한도 적정성, 구상권 방어 여부, 구내치료비 누락을 A~F 등급으로 채점합니다.</p>
+                            </div>
+                            <div id="policyDiagLoading" class="hidden my-auto text-center py-8">
+                                <div class="w-8 h-8 border-3 border-indigo-600 border-t-transparent rounded-full animate-spin mx-auto mb-2"></div>
+                                <p class="text-xs font-bold text-indigo-700">보험 약관 및 면책 조항 대조 중...</p>
+                            </div>
+                            <div id="policyDiagContent" class="hidden space-y-3 leading-relaxed">
+                                <!-- Injected by JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 mt-12 py-6">
+        <div class="max-w-7xl mx-auto px-4 text-center text-xs text-slate-500 space-y-1">
+            <p>본 가이드는 행정안전부, 소상공인시장진흥공단, 금융감독원 분쟁조정례 및 대법원 판례를 기반으로 제작된 전문 정보입니다.</p>
+            <p>© 2026 일반상가 화재보험 & 배상책임 분석 솔루션. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+
+            const targetContent = document.getElementById(tabId);
+            if (targetContent) {
+                targetContent.classList.remove('hidden');
+            }
+
+            const targetBtn = document.getElementById('btn-' + tabId);
+            if (targetBtn) {
+                targetBtn.classList.add('active');
+            }
+        }
+
+        const SALES_SCRIPTS = {
+            food: {
+                title: "1층 소규모 외식업 (치킨호프·삼겹살·곱창·중식·분식) 사장님 맞춤 화법",
+                badge: "우선순위 1위 스크립트 (화재 취약도 79.9%)",
+                badgeClass: "bg-rose-600 text-white text-xs font-extrabold px-2.5 py-0.5 rounded",
+                titleColor: "text-rose-300",
+                steps: [
+                    {
+                        step: "1단계: 공감 및 안도감 해체 (오프닝 훅)",
+                        script: "“사장님, 매장이 1층 25평이라 법적으로 의무가입 대상(재난취약시설 100㎡ 이상)이 아니시죠? 구청에서 과태료 고지서 안 날아오니 '안 들어도 문제없겠지' 생각하셨을 텐데요. 사실 **소방청 통계상 식당 화재의 80%가 바로 사장님 매장 같은 1층 30평 미만 소형 점포**에서 납니다.”"
+                    },
+                    {
+                        step: "2단계: 팩트 폭격 및 연쇄 구상권 위기 자각 (위기 고조)",
+                        script: "“배달 주문 몰릴 때 튀김 기름이나 숯불 불티가 닥트 배관 기름때에 닿으면 1분 만에 2층, 3층으로 번집니다. 실화책임법 개정돼서 사장님이 단순 실수로 불을 냈더라도 **이웃 점포 연소 피해, 위층 학원 그을음, 소방차 살수 침수 손해의 70%를 사장님 개인 재산으로 물어내야** 합니다. 거기다 건물주 화재보험사가 건물 고쳐주고 사장님한테 수억 원대 구상금 소송을 걸어옵니다.”"
+                    },
+                    {
+                        step: "3단계: 핵심 솔루션 제시 (필수 특약 4종 패키지)",
+                        script: "“그래서 사장님께는 불필요한 저축성 보험이 아니라 딱 3가지 방패가 필요합니다. ①이웃 점포와 소화수 누수 손해를 물어주는 **[화재배상 대물 10억]**, ②건물주 보험사 구상권을 100% 방어하는 **[임차자배상책임]**, 그리고 ③여름철 식중독이나 조리 사고를 막는 **[음식물배상책임]**입니다.”"
+                    },
+                    {
+                        step: "4단계: 일상 분쟁 종결 무기 소개 (구내치료비) & 클로징",
+                        script: "“여기에 월 3천 원만 더해서 **[구내치료비 특약]**을 꼭 넣으셔야 합니다. 홀 바닥에 손님이 맥주나 물기 밟고 미끄러지거나, 스마트폰 보며 헛디뎌 다쳐도 과실 안 따지고 병원비 영수증 전액을 보험사에서 즉시 처리해 줍니다. 사장님 사비 한 푼 안 들이고 고객 리뷰 테러까지 막는 데 **하루 딱 1,200원(월 3만 원대)**입니다. 지금 설계서 바로 보여드릴까요?”"
+                    }
+                ]
+            },
+            retail: {
+                title: "1층 의류점·잡화점·미용실·뷰티샵 사장님 맞춤 화법",
+                badge: "우선순위 2위 스크립트 (방심 역공 & 낙상 특화)",
+                badgeClass: "bg-amber-600 text-white text-xs font-extrabold px-2.5 py-0.5 rounded",
+                titleColor: "text-amber-300",
+                steps: [
+                    {
+                        step: "1단계: 고정관념 깨기 (오프닝 훅)",
+                        script: "“사장님, 매장에서 가스불이나 튀김기를 안 쓰시니까 '우린 화재보험 들 일 없다'고 생각하셨죠? 지나가던 다른 보험 설계사들도 식당만 찾아가지 여긴 권유도 안 했을 겁니다. 그런데 **상가 건물 화재 원인 1위가 가스불이 아니라 '심야 콘센트 누전(전기 트래킹)'**이라는 사실 알고 계셨나요?”"
+                    },
+                    {
+                        step: "2단계: 실제 법원 판결 제시 (경각심 부여)",
+                        script: "“실제 서울 1층 옷가게에서 밤에 퇴근 후 벽면 콘센트 누전으로 불이 나서 양옆 점포 3곳이 전소됐습니다. 사장님은 '난 불도 안 썼고 건물 결함이다' 주장하셨지만, **법원에서는 점유자 관리 소홀로 70% 책임, 무려 2억 8,700만 원을 배상하라**고 판결했습니다. 점포 내 목재 인테리어와 옷은 순식간에 화약고가 됩니다.”"
+                    },
+                    {
+                        step: "3단계: 일상 손님 사고의 현실적 공포 자극 (구내치료비 연계)",
+                        script: "“화재뿐만이 아닙니다. 옷이나 신발 갈아신다 중심 잃고 넘어지거나, 미용실 바닥 물기나 샴푸대에 발 미끄러져 손님이 뇌진탕이나 손목 골절상을 입는 경우가 일 년에 서너 번씩 터집니다. 기본 보험은 '손님 부주의'라며 보험사가 지급 거절해서 사장님이 도의적으로 수백만 원 물어주고 얼굴 붉히게 됩니다.”"
+                    },
+                    {
+                        step: "4단계: 클로징 (월 2만 원대 안전망)",
+                        script: "“손님 100% 실수로 헛디뎌 다쳐도 병원비 실비를 100% 지급해 주는 **[구내치료비 특약]**과, 심야 누전 화재를 10억까지 막아주는 **[화재배상]** 패키지가 **월 2만 원 초반대**입니다. 커피 4잔 값으로 사장님의 전 재산과 영업 평판을 지키세요.”"
+                    }
+                ]
+            },
+            cafe: {
+                title: "지하·2층 소규모 카페·디저트점·베이커리 사장님 맞춤 화법",
+                badge: "우선순위 3위 스크립트 (계단 낙상 & 침수 피해 특화)",
+                badgeClass: "bg-indigo-600 text-white text-xs font-extrabold px-2.5 py-0.5 rounded",
+                titleColor: "text-indigo-300",
+                steps: [
+                    {
+                        step: "1단계: 매장 구조의 약점 짚기 (오프닝 훅)",
+                        script: "“사장님, 매장 들어오는 입구 계단이나 복층 계단 있잖아요. 손님들이 뜨거운 아메리카노나 디저트 트레이 들고 스마트폰 보면서 오르내릴 때 아찔했던 적 없으신가요? 카페 업종에서 **가장 자주 터지는 사고 1위가 바로 계단 발 헛디딤 낙상 사고**입니다.”"
+                    },
+                    {
+                        step: "2단계: 기본 시설배상의 함정 폭로",
+                        script: "“기본 시설소유자배상만 들어두면 안심인 줄 아시지만, 손님이 자기 부주의로 헛디디면 **보험사는 '점주 과실 0%'라면서 치료비를 1원도 안 줍니다.** 그럼 손님은 '가게 계단이 가팔라서 다쳤다'면서 인스타나 배민에 악성 리뷰 테러하고 사장님 멱살을 잡습니다. 결국 사장님이 억울하게 사비로 100~200만 원 합의금을 뜯기게 됩니다.”"
+                    },
+                    {
+                        step: "3단계: 구내치료비 특약의 완벽한 방어력 제시",
+                        script: "“이때 **[구내치료비 특약]**이 있으면 손님 과실 100% 사고라도 '손님, 정말 놀라셨죠? 저희 매장 보험 구내치료비로 병원 영수증 주시면 전액 바로 처리해 드릴게요' 하고 천사표 사장님이 될 수 있습니다. 분쟁 없이 즉시 종결됩니다.”"
+                    },
+                    {
+                        step: "4단계: 화재 및 소화수 침수 위험 클로징",
+                        script: "“여기에 제과 오븐기나 커피머신 과열 화재, 그리고 소방차 물에 옆 점포가 침수되는 손해까지 커버하는 **[화재배상 대물 10억]**을 묶어도 **월 2만 5천 원 선**입니다. 악성 민원과 소송 스트레스를 영구 제거해 드립니다.”"
+                    }
+                ]
+            },
+            complex: {
+                title: "복합상가 세입자 (학원·병원·독서실 입주 건물) 사장님 맞춤 화법",
+                badge: "우선순위 4위 스크립트 (대법원 판례 기반 대물 10억)",
+                badgeClass: "bg-slate-800 text-white text-xs font-extrabold px-2.5 py-0.5 rounded",
+                titleColor: "text-sky-300",
+                steps: [
+                    {
+                        step: "1단계: 주변 점포 환경 분석 (오프닝 훅)",
+                        script: "“사장님 매장 위층에 보습학원이랑 치과병원, 독서실이 입점해 있네요. 단독 건물이 아니라 이런 복합상가는 **내 가게에서 불이 작게 나도 위층 손해가 기하급수적으로 커지는 구조**입니다.”"
+                    },
+                    {
+                        step: "2단계: 대법원 전원합의체 판례와 소화수 누수 공포 자각",
+                        script: "“대법원 2012다86895 판결 아시나요? 세입자가 '임차자배상'만 가입해 뒀는데, 불이 2층 3층으로 번지자 **보험사가 '임차 매장 외 상층부 손해는 임차자배상 대상이 아니다'라며 지급을 거절**해 세입자가 3억 5천만 원 빚더미에 앉았습니다. 불길뿐 아니라 소방차가 쏜 고압 소화수가 위아래층 인테리어와 병원 고가 의료기를 다 적시면 손해액이 5억을 훌쩍 넘깁니다.”"
+                    },
+                    {
+                        step: "3단계: 완벽 방어 포트폴리오 제안",
+                        script: "“기존 설계사들이 대물 1억~2억짜리로 대충 넣어준 보험은 복합상가에서 종잇조각입니다. 반드시 **[화재배상책임 대물 10억 이상]**과 건물주 보험사 구상권을 막는 **[임차자배상 100% 전부보험]**을 쌍으로 묶으셔야 밤에 두 발 뻗고 주무실 수 있습니다.”"
+                    },
+                    {
+                        step: "4단계: 클로징",
+                        script: "“건물 전체를 적으로 돌릴 뻔한 위험을 단돈 **월 3만 원대**로 철통 방어할 수 있습니다. 지금 가입 중이신 증권 가져와 보세요, 보장 공백이 있는지 3분 만에 무료로 진단해 드리겠습니다.”"
+                    }
+                ]
+            }
+        };
+
+        let currentActiveScriptKey = 'food';
+
+        function selectScript(key) {
+            currentActiveScriptKey = key;
+            const data = SALES_SCRIPTS[key];
+            if (!data) return;
+
+            const badge = document.getElementById('scriptBadge');
+            const title = document.getElementById('scriptTitle');
+            const box = document.getElementById('scriptContentBox');
+
+            if (badge) {
+                badge.className = data.badgeClass;
+                badge.textContent = data.badge;
+            }
+            if (title) {
+                title.className = `text-sm sm:text-base font-bold ${data.titleColor}`;
+                title.textContent = data.title;
+            }
+
+            if (box) {
+                box.innerHTML = data.steps.map((s, idx) => `
+                    <div class="bg-slate-800/80 p-3.5 rounded-xl border border-slate-700/80 space-y-1.5">
+                        <div class="flex items-center justify-between text-amber-400 font-bold text-xs">
+                            <span>${s.step}</span>
+                            <span class="text-[10px] text-slate-400">Step ${idx + 1}/4</span>
+                        </div>
+                        <p class="text-slate-200 text-xs sm:text-sm leading-relaxed">${renderMarkdown(s.script)}</p>
+                    </div>
+                `).join('');
+            }
+
+            const scriptElem = document.getElementById('tab-target');
+            if (scriptElem && scriptElem.classList.contains('hidden')) {
+                switchTab('tab-target');
+            }
+        }
+
+        function copyCurrentScript() {
+            const data = SALES_SCRIPTS[currentActiveScriptKey];
+            if (!data) return;
+
+            let plainText = `[${data.title}]\n\n`;
+            data.steps.forEach(s => {
+                plainText += `${s.step}\n${s.script.replace(/\*\*/g, '')}\n\n`;
+            });
+
+            copyToClipboard(plainText);
+        }
+
+        let chartInstances = {};
+
+        window.addEventListener('DOMContentLoaded', () => {
+            initSubscriptionChart();
+            initReasonChart();
+            runDiagnosis();
+            calcUnderInsurance();
+            selectScript('food');
+        });
+
+        function initSubscriptionChart() {
+            const canvas = document.getElementById('subscriptionRateChart');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            if (chartInstances.subChart) {
+                chartInstances.subChart.destroy();
+            }
+
+            chartInstances.subChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['특수건물', '다중이용업소', '재난취약시설', '전통시장', '비의무 일반상가', '구내치료비(특약)'],
+                    datasets: [{
+                        label: '실질 가입률 (%)',
+                        data: [100, 99.5, 97.5, 29.3, 34.0, 25.0],
+                        backgroundColor: [
+                            '#10b981',
+                            '#10b981',
+                            '#10b981',
+                            '#f59e0b',
+                            '#f43f5e',
+                            '#6366f1'
+                        ],
+                        borderRadius: 6,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.raw + '% 가입률';
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            ticks: {
+                                callback: function(value) { return value + '%'; }
+                            }
+                        },
+                        x: {
+                            ticks: {
+                                font: { size: 11 },
+                                callback: function(value, index) {
+                                    let label = this.getLabelForValue(value);
+                                    if (label.length > 7) {
+                                        return label.substring(0, 7) + '..';
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function initReasonChart() {
+            const canvas = document.getElementById('nonSubReasonChart');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            if (chartInstances.reasonChart) {
+                chartInstances.reasonChart.destroy();
+            }
+
+            chartInstances.reasonChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['가입 필요성 미체감', '보험료 납부 부담', '법적 책임 정보 부족', '언더라이팅 거절/기타'],
+                    datasets: [{
+                        data: [48.9, 42.2, 5.5, 3.4],
+                        backgroundColor: [
+                            '#f59e0b',
+                            '#ef4444',
+                            '#3b82f6',
+                            '#94a3b8'
+                        ],
+                        borderWidth: 2,
+                        borderColor: '#ffffff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                boxWidth: 12,
+                                font: { size: 11 }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function runDiagnosis() {
+            const biz = document.getElementById('diagBizType').value;
+            const area = parseFloat(document.getElementById('diagArea').value) || 0;
+            const floor = document.getElementById('diagFloor').value;
+            const ownership = document.getElementById('diagOwnership').value;
+
+            const badge = document.getElementById('diagStatusBadge');
+            const summary = document.getElementById('diagLegalSummary');
+            const list = document.getElementById('diagRiderList');
+
+            let isMandatory = false;
+            let mandatoryReason = '';
+
+            if (biz === 'food') {
+                if ((floor === '2f' || floor === 'b1') && area >= 100) {
+                    isMandatory = true;
+                    mandatoryReason = '다중이용업소 안전관리 특별법상 의무가입 대상입니다 (미가입 시 과태료).';
+                } else if (floor === '1f' && area >= 100) {
+                    isMandatory = true;
+                    mandatoryReason = '재난 및 안전관리 기본법(재난취약시설) 의무가입 대상입니다.';
+                } else if (area >= 2000) {
+                    isMandatory = true;
+                    mandatoryReason = '화재배상책임법상 특수건물 의무가입 대상입니다.';
+                }
+            }
+
+            if (isMandatory) {
+                badge.className = 'bg-emerald-100 text-emerald-800 text-xs font-extrabold px-3 py-1 rounded-full border border-emerald-200';
+                badge.textContent = '법정 의무 가입 대상';
+                summary.textContent = mandatoryReason + ' 과태료 부과를 방지하기 위해 가입이 필수적입니다.';
+            } else {
+                badge.className = 'bg-rose-100 text-rose-700 text-xs font-extrabold px-3 py-1 rounded-full border border-rose-200';
+                badge.textContent = '비의무 일반상가 (안전 사각지대)';
+                summary.textContent = '법적 강제성은 없으나 화재 사고 시 100% 자력 배상 책임을 지게 되므로 자발적 특약 구성이 시급합니다.';
+            }
+
+            let riders = [
+                { name: '화재배상책임', limit: '대인 1.5억 / 대물 10억~', tag: '제3자 연소 피해' }
+            ];
+
+            if (ownership === 'tenant') {
+                riders.push({ name: '임차자배상책임', limit: '건물가액 100% 전액', tag: '건물주 구상권 방어' });
+            }
+
+            riders.push({ name: '시설소유(관리)자배상', limit: '대인 1억 / 대물 5천만', tag: '낙상·시설 하자' });
+            riders.push({ name: '구내치료비 특약 (구내배상)', limit: '1인당 300만~500만 (100% 실비)', tag: '무과실 고객치료비' });
+
+            if (biz === 'food') {
+                riders.push({ name: '음식물배상책임', limit: '1인당 5천만 / 1사고 3억', tag: '식중독·이물질' });
+                riders.push({ name: '가스사고배상책임', limit: '사망 1.5억 / 대물 3억', tag: '조리 가스 누출' });
+            }
+
+            riders.push({ name: '화재벌금', limit: '1사고당 2,000만 원', tag: '실화죄 벌금형' });
+
+            list.innerHTML = riders.map(r => `
+                <div class="p-2.5 bg-slate-50 border border-slate-200 rounded-lg flex flex-col justify-between">
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="font-bold text-xs text-slate-800">${r.name}</span>
+                        <span class="text-[9px] bg-white text-slate-600 px-1.5 py-0.5 rounded border border-slate-200">${r.tag}</span>
+                    </div>
+                    <span class="text-[11px] font-semibold text-slate-600">권장: ${r.limit}</span>
+                </div>
+            `).join('');
+        }
+
+        function calcUnderInsurance() {
+            const valuation = parseFloat(document.getElementById('inputValuation').value);
+            const limit = parseFloat(document.getElementById('inputLimit').value);
+            const loss = parseFloat(document.getElementById('inputLoss').value);
+
+            document.getElementById('valValText').textContent = valuation + '억 원';
+            document.getElementById('valLimitText').textContent = `${limit}억 원 (${Math.round((limit/valuation)*100)}% 가입)`;
+            document.getElementById('valLossText').textContent = loss + '억 원';
+
+            let ratio = limit / valuation;
+            if (ratio > 1) ratio = 1;
+
+            const payout = loss * ratio;
+            const selfPay = loss - payout;
+
+            document.getElementById('resPayout').textContent = payout.toFixed(2) + '억 원';
+            document.getElementById('resSelfPay').textContent = selfPay.toFixed(2) + '억 원';
+
+            const ratioPercent = Math.round(ratio * 100);
+            document.getElementById('resRatioText').textContent = ratioPercent + '% 보상 (' + (100 - ratioPercent) + '% 자부담)';
+
+            document.getElementById('barPayout').style.width = ratioPercent + '%';
+            document.getElementById('barSelf').style.width = (100 - ratioPercent) + '%';
+
+            const warnBox = document.getElementById('calcWarningText');
+            if (ratioPercent < 100) {
+                warnBox.className = "text-xs text-amber-300/90 leading-relaxed bg-amber-950/40 p-3 rounded-lg border border-amber-800/40";
+                warnBox.innerHTML = `⚠️ <b>일부보험(Under-insurance) 경고:</b> 건물 가액의 ${ratioPercent}%만 가입되어 있어 화재 시 <b>${selfPay.toFixed(2)}억 원</b>을 본인이 직접 부담해야 합니다.`;
+            } else {
+                warnBox.className = "text-xs text-emerald-300/90 leading-relaxed bg-emerald-950/40 p-3 rounded-lg border border-emerald-800/40";
+                warnBox.innerHTML = `✅ <b>전부보험 달성:</b> 건물 평가액을 100% 이상 충족하여 실손해액 전액(${payout.toFixed(2)}억 원)을 보상받을 수 있습니다.`;
+            }
+        }
+
+        function compareLiabilityScenarios(type) {
+            const btn1 = document.getElementById('btn-scen-1');
+            const btn2 = document.getElementById('btn-scen-2');
+            const btn3 = document.getElementById('btn-scen-3');
+
+            [btn1, btn2, btn3].forEach(b => {
+                if (b) {
+                    b.className = "scen-btn text-left p-2.5 rounded-lg border border-slate-700 bg-slate-800/60 hover:bg-slate-700/80 transition text-xs";
+                }
+            });
+
+            const activeBtn = document.getElementById(type === 'scenario1' ? 'btn-scen-1' : type === 'scenario2' ? 'btn-scen-2' : 'btn-scen-3');
+            if (activeBtn) {
+                activeBtn.className = "scen-btn active-scen text-left p-2.5 rounded-lg border border-indigo-400 bg-indigo-900/80 transition text-xs shadow-xs";
+            }
+
+            const title = document.getElementById('scenTitle');
+            const badge = document.getElementById('scenBadge');
+            const basicPayout = document.getElementById('scenBasicPayout');
+            const basicDesc = document.getElementById('scenBasicDesc');
+            const premisePayout = document.getElementById('scenPremisePayout');
+            const premiseDesc = document.getElementById('scenPremiseDesc');
+            const takeaway = document.getElementById('scenTakeaway');
+
+            if (type === 'scenario1') {
+                title.textContent = "상황 1: 손님이 스마트폰 보며 걷다 발을 헛디뎌 발목 골절 (치료비 200만 원)";
+                badge.className = "bg-rose-500/20 text-rose-300 text-[10px] font-bold px-2 py-0.5 rounded border border-rose-500/30";
+                badge.textContent = "점주 과실 0% (손님 100%)";
+                basicPayout.className = "text-rose-400 font-extrabold text-xs";
+                basicPayout.textContent = "보상금: 0원 (전액 면책)";
+                basicDesc.innerHTML = "매장 시설 하자가 없고 점주 과실이 0%이므로 법률상 손해배상 책임 부존재. 기본 시설배상에서는 <b>1원도 지급되지 않아</b> 손님이 도의적 합의금 요구 및 악성 리뷰 테러를 가할 위험 발생.";
+                premisePayout.className = "text-emerald-400 font-extrabold text-xs";
+                premisePayout.textContent = "보상금: 200만 원 (100% 전액 지급)";
+                premiseDesc.innerHTML = "과실 유무를 일체 따지지 않고, 매장 구내 사고 사실과 병원비 영수증만으로 <b>200만 원 실비 전액을 3영업일 내 즉각 지급</b>하여 분쟁 없이 원만 종결.";
+                takeaway.innerHTML = "💡 <b>핵심 포인트:</b> 손님 100% 부주의 사고에서는 기본 시설배상이 무용지물이 되므로, 구내치료비 특약이 사업자의 억울한 사비 지출을 막아줍니다.";
+            } else if (type === 'scenario2') {
+                title.textContent = "상황 2: 바닥 물기 미끄러짐 사고 (치료비 300만 원 / 점주 60% vs 손님 40%)";
+                badge.className = "bg-amber-500/20 text-amber-300 text-[10px] font-bold px-2 py-0.5 rounded border border-amber-500/30";
+                badge.textContent = "쌍방 과실 60:40";
+                basicPayout.className = "text-amber-400 font-extrabold text-xs";
+                basicPayout.textContent = "보상금: 180만 원 (과실상계 감액)";
+                basicDesc.innerHTML = "기본 시설배상은 엄격한 과실상계가 적용되어 손님 과실 40%를 뺀 <b>180만 원만 지급</b>. 손님이 나머지 120만 원을 점주에게 추가 요구하며 분쟁 장기화.";
+                premisePayout.className = "text-emerald-400 font-extrabold text-xs";
+                premisePayout.textContent = "보상금: 300만 원 (100% 전액 지급)";
+                premiseDesc.innerHTML = "구내치료비 특약은 <b>과실상계를 하지 않으므로</b> 가입 한도(300만~500만 원) 내에서 병원비 300만 원 전액을 실손 지급하여 과실 공방 차단.";
+                takeaway.innerHTML = "💡 <b>핵심 포인트:</b> 쌍방 과실 사고에서 손님과 과실 비율로 얼굴을 붉힐 필요 없이 구내치료비로 병원비를 100% 채워줄 수 있습니다.";
+            } else if (type === 'scenario3') {
+                title.textContent = "상황 3: 부실 설치된 천장 인테리어 조명 낙하 (손님 뇌진탕 + 명품코트 찢어짐, 총 800만 원)";
+                badge.className = "bg-rose-600/30 text-rose-200 text-[10px] font-bold px-2 py-0.5 rounded border border-rose-500/40";
+                badge.textContent = "점주 공작물 하자 100% 과실";
+                basicPayout.className = "text-emerald-400 font-extrabold text-xs";
+                basicPayout.textContent = "보상금: 800만 원 전액 (대인+대물)";
+                basicDesc.innerHTML = "점주의 시설 관리상 과실이 명백하므로 <b>치료비 400만 원 + 위자료 200만 원 + 일실손해 100만 원 + 명품코트(대물) 100만 원까지 총 800만 원 전액 보상</b>.";
+                premisePayout.className = "text-amber-300 font-extrabold text-xs";
+                premisePayout.textContent = "보상금: 치료비 400만 원만 지급 (대물/위자료 제외)";
+                premiseDesc.innerHTML = "구내치료비 특약은 오직 신체 상해의 '치료비 실비'만 지급하므로 <b>병원비 400만 원만 보상</b>되며, 위자료와 찢어진 옷값(대물)은 면책 처리됨.";
+                takeaway.innerHTML = "💡 <b>핵심 포인트:</b> 점주의 대형 과실이나 대물 파손, 위자료 소송은 구내치료비만으로 막을 수 없으며, <b>기본 시설소유자배상책임이 든든한 방패</b>가 되어줍니다.";
+            }
+        }
+
+        const GEMINI_API_KEY = ""; // Provided at runtime by environment
+        const GEMINI_API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${GEMINI_API_KEY}`;
+        const GEMINI_TTS_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${GEMINI_API_KEY}`;
+
+        async function callGeminiFlash(systemPrompt, userQuery, maxRetries = 3) {
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                systemInstruction: {
+                    parts: [{ text: systemPrompt }]
+                }
+            };
+
+            let delay = 1000;
+            for (let attempt = 0; attempt < maxRetries; attempt++) {
+                try {
+                    const response = await fetch(GEMINI_API_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) {
+                        if (response.status === 429 || response.status >= 500) {
+                            await new Promise(res => setTimeout(res, delay));
+                            delay *= 2;
+                            continue;
+                        }
+                        throw new Error(`Gemini API Error: ${response.statusText} (${response.status})`);
+                    }
+
+                    const result = await response.json();
+                    const text = result.candidates?.[0]?.content?.parts?.[0]?.text;
+                    if (!text) {
+                        throw new Error("응답 결과가 비어 있습니다.");
+                    }
+                    return text;
+                } catch (err) {
+                    if (attempt === maxRetries - 1) throw err;
+                    await new Promise(res => setTimeout(res, delay));
+                    delay *= 2;
+                }
+            }
+        }
+
+        function switchAiSubTab(subTabId) {
+            document.querySelectorAll('.ai-subpanel').forEach(p => p.classList.add('hidden'));
+            const targetPanel = document.getElementById('ai-panel-' + subTabId);
+            if (targetPanel) targetPanel.classList.remove('hidden');
+
+            const buttons = ['sim', 'chat', 'policy'];
+            buttons.forEach(id => {
+                const btn = document.getElementById('subtab-btn-' + id);
+                if (btn) {
+                    if (id === subTabId) {
+                        btn.className = "px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-indigo-600 text-white shadow-xs border border-indigo-400/30 transition-all";
+                    } else {
+                        btn.className = "px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-slate-800 text-slate-300 hover:text-white border border-slate-700 transition-all";
+                    }
+                }
+            });
+        }
+
+        function triggerAiSimFromDiagnosis() {
+            switchTab('tab5');
+            switchAiSubTab('sim');
+            updateSimSummaryFromDiagnosis();
+            runAiScenarioSimulation();
+        }
+
+        function updateSimSummaryFromDiagnosis() {
+            const biz = document.getElementById('diagBizType').options[document.getElementById('diagBizType').selectedIndex].text;
+            const area = document.getElementById('diagArea').value;
+            const floor = document.getElementById('diagFloor').options[document.getElementById('diagFloor').selectedIndex].text;
+            const ownership = document.getElementById('diagOwnership').options[document.getElementById('diagOwnership').selectedIndex].text;
+
+            const badge = document.getElementById('simSummaryBadge');
+            if (badge) {
+                badge.textContent = `${biz} (${area}㎡ / ${floor} / ${ownership})`;
+            }
+        }
+
+        function applySimPreset(presetType) {
+            if (presetType === 'chicken') {
+                document.getElementById('diagBizType').value = 'food';
+                document.getElementById('diagArea').value = '68';
+                document.getElementById('diagFloor').value = '1f';
+                document.getElementById('simNeighborType').value = 'academy_clinic';
+                document.getElementById('simIgnitionCause').value = 'cooking_oil';
+                document.getElementById('simCurrentInsurance').value = 'none';
+            } else if (presetType === 'bbq') {
+                document.getElementById('diagBizType').value = 'food';
+                document.getElementById('diagArea').value = '95';
+                document.getElementById('diagFloor').value = '1f';
+                document.getElementById('simNeighborType').value = 'dense_restaurant';
+                document.getElementById('simIgnitionCause').value = 'cooking_oil';
+                document.getElementById('simCurrentInsurance').value = 'underinsured';
+            } else if (presetType === 'clothing') {
+                document.getElementById('diagBizType').value = 'retail';
+                document.getElementById('diagArea').value = '42';
+                document.getElementById('diagFloor').value = '1f';
+                document.getElementById('simNeighborType').value = 'retail_clothing';
+                document.getElementById('simIgnitionCause').value = 'electrical_short';
+                document.getElementById('simCurrentInsurance').value = 'none';
+            } else if (presetType === 'cafe') {
+                document.getElementById('diagBizType').value = 'food';
+                document.getElementById('diagArea').value = '55';
+                document.getElementById('diagFloor').value = 'b1';
+                document.getElementById('simNeighborType').value = 'office';
+                document.getElementById('simIgnitionCause').value = 'heater_careless';
+                document.getElementById('simCurrentInsurance').value = 'basic_fire_only';
+            }
+            runDiagnosis();
+            runAiScenarioSimulation();
+        }
+
+        let currentSimResultRaw = "";
+        async function runAiScenarioSimulation() {
+            updateSimSummaryFromDiagnosis();
+
+            const bizType = document.getElementById('diagBizType').options[document.getElementById('diagBizType').selectedIndex].text;
+            const area = document.getElementById('diagArea').value;
+            const floor = document.getElementById('diagFloor').options[document.getElementById('diagFloor').selectedIndex].text;
+            const ownership = document.getElementById('diagOwnership').options[document.getElementById('diagOwnership').selectedIndex].text;
+            const valuation = document.getElementById('inputValuation').value + '억 원';
+            const limit = document.getElementById('inputLimit').value + '억 원';
+
+            const neighbor = document.getElementById('simNeighborType').options[document.getElementById('simNeighborType').selectedIndex].text;
+            const cause = document.getElementById('simIgnitionCause').options[document.getElementById('simIgnitionCause').selectedIndex].text;
+            const curInsurance = document.getElementById('simCurrentInsurance').options[document.getElementById('simCurrentInsurance').selectedIndex].text;
+
+            const emptyState = document.getElementById('simEmptyState');
+            const loadingState = document.getElementById('simLoadingState');
+            const content = document.getElementById('simReportContent');
+            const actionBar = document.getElementById('simActionBar');
+            const runBtn = document.getElementById('btnRunSim');
+
+            emptyState.classList.add('hidden');
+            content.classList.add('hidden');
+            actionBar.classList.add('hidden');
+            loadingState.classList.remove('hidden');
+            runBtn.disabled = true;
+            runBtn.classList.add('opacity-50');
+
+            const systemPrompt = `당신은 대한민국 최고 권위의 화재보험 전문 손해사정사이자 상법·실화책임법 전문 법률 자문관입니다.
+소상공인 일반상가 사업자가 자신의 화재 위험과 무보험/일부보험의 치명성을 뼈저리게 체감하고 대비할 수 있도록, 다음 구조로 마크다운 형식의 구체적이고 현실적인 화재 손해 시뮬레이션 보고서를 작성하세요:
+
+### 1. 🚨 화재 발생 및 확산 시나리오
+- 발화 원인과 순식간에 불이 번지는 과정 (유독가스, 닥트/배관, 소화수 살포 등)
+
+### 2. 💸 예상 손해배상 청구 내역서 (총합 및 세부 항목)
+- 이웃 점포 연소 손해 및 재고 손실 배상액 (대물)
+- 위층/아래층 그을음 및 소화수 누수 손해배상액
+- 건물주 보험사의 대위 구상금 청구액 (상법 제682조 및 임대차 반환의무)
+- 형법 제170조·제171조에 따른 실화죄 벌금 추정액
+
+### 3. ⚖️ 법적 책임 및 자비 부담(파산 리스크) 판정
+- 실화책임법 판례(경과실 배상 60~80%) 적용 분석
+- 현재 보험 가입 상태에 따른 실제 보험사 지급액 vs **사업자 본인 자부담 순손실액**
+
+### 4. 🛡️ 손해사정사 권장 즉시 방어 솔루션
+- 당장 추가해야 할 필수 특약 3가지와 권장 보상한도 (구내치료비 특약 포함)`;
+
+            const userPrompt = `[사업장 및 사고 조건]
+- 업종: ${bizType}
+- 면적 및 층수: ${area}㎡ (${floor})
+- 소유 형태: ${ownership} (건물 평가액: ${valuation}, 현재 가입한도: ${limit})
+- 인접 점포: ${neighbor}
+- 발화 원인: ${cause}
+- 현재 보험 상태: ${curInsurance}
+
+위 조건에서 실제로 화재가 일어났을 때 발생할 법적 구상권 청구와 현실적인 손해배상액을 산정하여 보고서를 작성해 주세요.`;
+
+            try {
+                const responseText = await callGeminiFlash(systemPrompt, userPrompt);
+                currentSimResultRaw = responseText;
+                content.innerHTML = renderMarkdown(responseText);
+                loadingState.classList.add('hidden');
+                content.classList.remove('hidden');
+                actionBar.classList.remove('hidden');
+            } catch (error) {
+                loadingState.classList.add('hidden');
+                content.classList.remove('hidden');
+                content.innerHTML = `<div class="p-4 bg-rose-950/60 border border-rose-800 text-rose-200 rounded-lg">
+                    <b>시뮬레이션 생성 실패:</b> ${error.message || '네트워크 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.'}
+                </div>`;
+            } finally {
+                runBtn.disabled = false;
+                runBtn.classList.remove('opacity-50');
+            }
+        }
+
+        function copySimulationResult() {
+            if (!currentSimResultRaw) return;
+            copyToClipboard(currentSimResultRaw);
+        }
+
+        async function handleChatSubmit(e) {
+            e.preventDefault();
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            if (!message) return;
+
+            input.value = '';
+            appendChatMessage('user', message);
+
+            const sendBtn = document.getElementById('btnChatSend');
+            sendBtn.disabled = true;
+            sendBtn.classList.add('opacity-50');
+
+            const loadingMsgId = appendChatMessage('ai', '...', true);
+
+            const systemPrompt = `당신은 대한민국 일반상가 화재보험 및 상법·실화책임법 전문 손해사정사입니다.
+상가 소상공인과 세입자(임차인)의 관점에서 쉽고 정확하며 친절하게 답변하세요.
+반드시 대법원 2012다86895 전원합의체 판결, 실화책임법(경과실 배상비율 60~80%), 상법 제682조(보험자대위), 임차자배상책임 비례보상 약관, 그리고 시설소유관리자배상책임과 **구내치료비 특약(무과실 100% 실손치료비 보상 및 과실상계 배제 원칙)**에 입각하여 법적 위험과 필수 특약을 명확하게 짚어주세요. 한국어로 친절한 경어체를 사용하세요.`;
+
+            try {
+                const aiReply = await callGeminiFlash(systemPrompt, message);
+                updateChatMessage(loadingMsgId, aiReply);
+            } catch (err) {
+                updateChatMessage(loadingMsgId, `죄송합니다. 오류가 발생했습니다: ${err.message || '네트워크를 확인해 주세요.'}`);
+            } finally {
+                sendBtn.disabled = false;
+                sendBtn.classList.remove('opacity-50');
+            }
+        }
+
+        function askPreset(question) {
+            document.getElementById('chatInput').value = question;
+            const fakeEvent = { preventDefault: () => {} };
+            handleChatSubmit(fakeEvent);
+        }
+
+        function appendChatMessage(sender, text, isLoading = false) {
+            const container = document.getElementById('chatMessages');
+            const msgId = 'msg-' + Date.now() + '-' + Math.random().toString(36).substring(2, 6);
+
+            const wrapper = document.createElement('div');
+            wrapper.id = msgId;
+            wrapper.className = sender === 'user' ? 'flex items-start justify-end gap-2.5' : 'flex items-start gap-2.5';
+
+            if (sender === 'user') {
+                wrapper.innerHTML = `
+                    <div class="bg-indigo-600 text-white p-3 rounded-2xl rounded-tr-none shadow-2xs max-w-xl text-xs sm:text-sm leading-relaxed">
+                        ${escapeHtml(text)}
+                    </div>
+                    <div class="w-8 h-8 rounded-full bg-slate-800 text-white flex items-center justify-center shrink-0 text-xs font-bold">나</div>
+                `;
+            } else {
+                wrapper.innerHTML = `
+                    <div class="w-8 h-8 rounded-full bg-indigo-600 text-white flex items-center justify-center shrink-0 text-xs font-bold">AI</div>
+                    <div class="msg-card bg-white p-3.5 rounded-2xl rounded-tl-none border border-slate-200 shadow-2xs max-w-xl text-xs sm:text-sm text-slate-800 leading-relaxed space-y-2">
+                        <div class="msg-body">
+                            ${isLoading ? '<div class="flex items-center gap-1.5 py-1 text-slate-400"><div class="w-2 h-2 rounded-full bg-indigo-500 animate-bounce"></div><div class="w-2 h-2 rounded-full bg-indigo-500 animate-bounce" style="animation-delay: 0.15s"></div><div class="w-2 h-2 rounded-full bg-indigo-500 animate-bounce" style="animation-delay: 0.3s"></div><span class="text-xs text-slate-500 ml-1">법률·손사 검토 중...</span></div>' : renderMarkdown(text)}
+                        </div>
+                        ${!isLoading ? `
+                        <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
+                            <span>전문가 손사 의견</span>
+                            <button onclick="playTtsVoice('${msgId}')" class="btn-tts flex items-center gap-1 text-indigo-600 hover:text-indigo-800 font-semibold transition">
+                                <span>🔊</span>
+                                <span class="tts-label">음성으로 요약 듣기</span>
+                            </button>
+                        </div>
+                        ` : ''}
+                    </div>
+                `;
+            }
+
+            container.appendChild(wrapper);
+            container.scrollTop = container.scrollHeight;
+            return msgId;
+        }
+
+        function updateChatMessage(msgId, newText) {
+            const el = document.getElementById(msgId);
+            if (!el) return;
+            const body = el.querySelector('.msg-body');
+            if (body) {
+                body.innerHTML = renderMarkdown(newText);
+            }
+            const card = el.querySelector('.msg-card');
+            if (card && !card.querySelector('.btn-tts')) {
+                const footer = document.createElement('div');
+                footer.className = "pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500";
+                footer.innerHTML = `
+                    <span>전문가 손사 의견</span>
+                    <button onclick="playTtsVoice('${msgId}')" class="btn-tts flex items-center gap-1 text-indigo-600 hover:text-indigo-800 font-semibold transition">
+                        <span>🔊</span>
+                        <span class="tts-label">음성으로 요약 듣기</span>
+                    </button>
+                `;
+                card.appendChild(footer);
+            }
+            const container = document.getElementById('chatMessages');
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function clearChatHistory() {
+            const container = document.getElementById('chatMessages');
+            container.innerHTML = `
+                <div class="flex items-start gap-2.5">
+                    <div class="w-8 h-8 rounded-full bg-indigo-600 text-white flex items-center justify-center shrink-0 text-xs font-bold">AI</div>
+                    <div class="bg-white p-3.5 rounded-2xl rounded-tl-none border border-slate-200 shadow-2xs max-w-xl text-xs sm:text-sm text-slate-800 leading-relaxed">
+                        대화가 초기화되었습니다. 상가 화재보험과 배상책임 특약에 대해 무엇이든 질문해 주세요!
+                    </div>
+                </div>
+            `;
+        }
+
+        let currentAudioPlayer = null;
+
+        async function playTtsVoice(msgId) {
+            const el = document.getElementById(msgId);
+            if (!el) return;
+            const body = el.querySelector('.msg-body');
+            const btn = el.querySelector('.btn-tts');
+            const label = el.querySelector('.tts-label');
+
+            if (currentAudioPlayer) {
+                currentAudioPlayer.pause();
+                currentAudioPlayer = null;
+            }
+
+            const rawText = body.innerText.substring(0, 220);
+            if (label) label.textContent = "음성 생성 중...";
+            if (btn) btn.classList.add('opacity-50');
+
+            try {
+                const payload = {
+                    contents: [{
+                        parts: [{ text: `차분하고 신뢰감 있는 목소리로 요약해서 안내해 주세요: ${rawText}` }]
+                    }],
+                    generationConfig: {
+                        responseModalities: ["AUDIO"],
+                        speechConfig: {
+                            voiceConfig: {
+                                prebuiltVoiceConfig: { voiceName: "Kore" }
+                            }
+                        }
+                    }
+                };
+
+                const response = await fetch(GEMINI_TTS_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await response.json();
+                const part = result?.candidates?.[0]?.content?.parts?.[0];
+                const base64Data = part?.inlineData?.data;
+                const mimeType = part?.inlineData?.mimeType;
+
+                if (!base64Data) {
+                    throw new Error("음성 데이터를 수신하지 못했습니다.");
+                }
+
+                const sampleRateMatch = mimeType ? mimeType.match(/rate=(\d+)/) : null;
+                const sampleRate = sampleRateMatch ? parseInt(sampleRateMatch[1], 10) : 24000;
+
+                const pcmBuffer = base64ToArrayBuffer(base64Data);
+                const pcm16 = new Int16Array(pcmBuffer);
+                const wavBlob = pcmToWav(pcm16, sampleRate);
+                const audioUrl = URL.createObjectURL(wavBlob);
+
+                currentAudioPlayer = new Audio(audioUrl);
+                currentAudioPlayer.play();
+
+                if (label) label.textContent = "재생 중 (클릭 시 정지)";
+                if (btn) btn.classList.remove('opacity-50');
+
+                currentAudioPlayer.onended = () => {
+                    if (label) label.textContent = "음성으로 요약 듣기";
+                };
+            } catch (err) {
+                if (label) label.textContent = "음성 생성 실패";
+                if (btn) btn.classList.remove('opacity-50');
+            }
+        }
+
+        function base64ToArrayBuffer(base64) {
+            const binaryString = window.atob(base64);
+            const len = binaryString.length;
+            const bytes = new Uint8Array(len);
+            for (let i = 0; i < len; i++) {
+                bytes[i] = binaryString.charCodeAt(i);
+            }
+            return bytes.buffer;
+        }
+
+        function pcmToWav(pcmData, sampleRate = 24000) {
+            const numChannels = 1;
+            const bitsPerSample = 16;
+            const byteRate = sampleRate * numChannels * (bitsPerSample / 8);
+            const blockAlign = numChannels * (bitsPerSample / 8);
+            const dataSize = pcmData.byteLength;
+            const buffer = new ArrayBuffer(44 + dataSize);
+            const view = new DataView(buffer);
+
+            writeString(view, 0, 'RIFF');
+            view.setUint32(4, 36 + dataSize, true);
+            writeString(view, 8, 'WAVE');
+
+            writeString(view, 12, 'fmt ');
+            view.setUint32(16, 16, true);
+            view.setUint16(20, 1, true);
+            view.setUint16(22, numChannels, true);
+            view.setUint32(24, sampleRate, true);
+            view.setUint32(28, byteRate, true);
+            view.setUint16(32, blockAlign, true);
+            view.setUint16(34, bitsPerSample, true);
+
+            writeString(view, 36, 'data');
+            view.setUint32(40, dataSize, true);
+
+            const pcmBytes = new Uint8Array(pcmData.buffer, pcmData.byteOffset, pcmData.byteLength);
+            const outBytes = new Uint8Array(buffer, 44);
+            outBytes.set(pcmBytes);
+
+            return new Blob([buffer], { type: 'audio/wav' });
+        }
+
+        function writeString(view, offset, string) {
+            for (let i = 0; i < string.length; i++) {
+                view.setUint8(offset + i, string.charCodeAt(i));
+            }
+        }
+
+        function fillPolicySample(type) {
+            const area = document.getElementById('policyInputText');
+            if (type === 'basic') {
+                area.value = `[점포 현황]
+- 업종: 1층 치킨호프 전문점 (85㎡)
+- 소유: 임차인 (보증금 3천 / 월 200)
+- 건물 시가평가액: 약 4억 원
+
+[현재 가입 보험 내역]
+- 시설/집기비품: 4,000만 원
+- 화재배상책임(대인): 1억 원
+- 화재배상책임(대물): 1억 원
+- 임차자배상책임: 미가입 (건물주 보험만 믿음)
+- 시설소유자배상책임: 가입 (1억)
+- 구내치료비 특약: 미가입
+- 음식물배상책임: 미가입`;
+            } else if (type === 'restaurant') {
+                area.value = `[점포 현황]
+- 업종: 1층 대형 갈비전문점 (140㎡)
+- 소유: 임차인
+- 건물 시가평가액: 약 7억 원
+
+[가입 보험 내역]
+- 시설집기: 1억 5천만 원
+- 임차자배상책임: 3억 원 (건물가액 7억 대비 일부보험)
+- 화재배상책임: 대인 1.5억 / 대물 3억
+- 시설소유자배상: 1억
+- 구내치료비 특약: 미가입
+- 음식물배상: 1인당 3천 / 1사고 1억
+- 가스사고배상: 가입됨`;
+            } else if (type === 'complete') {
+                area.value = `[점포 현황]
+- 업종: 1층 베이커리 카페 (90㎡)
+- 소유: 임차인 (건물가액 5억)
+
+[가입 보험 내역]
+- 시설집기: 8,000만 원
+- 임차자배상책임: 5억 원 (100% 전부보험)
+- 화재배상책임: 대인 2억 / 대물 10억
+- 시설소유자배상: 대인 2억 / 대물 1억
+- 구내치료비 추가특약: 1인당 500만 원 (1사고 2,000만 원)
+- 음식물배상: 1인 5천만 / 1사고 3억
+- 화재벌금: 2,000만 원`;
+            }
+        }
+
+        async function diagnosePolicyWithAi() {
+            const text = document.getElementById('policyInputText').value.trim();
+            if (!text) {
+                showMessageModal("진단할 증권 내용이나 점포 보험 조건을 입력해 주세요.");
+                return;
+            }
+
+            const empty = document.getElementById('policyDiagEmpty');
+            const loading = document.getElementById('policyDiagLoading');
+            const content = document.getElementById('policyDiagContent');
+            const btn = document.getElementById('btnDiagnosePolicy');
+
+            empty.classList.add('hidden');
+            content.classList.add('hidden');
+            loading.classList.remove('hidden');
+            btn.disabled = true;
+            btn.classList.add('opacity-50');
+
+            const systemPrompt = `당신은 화재보험 언더라이팅 및 증권 분석 전문가입니다.
+사용자가 제출한 점포 현황과 보험 증권 내역을 분석하여 다음 항목을 포함한 마크다운 리포트를 작성하세요:
+1. **종합 보장 안전도 등급**: [A+ / B / C / D / F] 중 하나를 크게 부여하고 한 줄 총평
+2. **치명적 사각지대 및 결함 3가지**:
+   - 임차자배상 누락 여부 (건물주 보험사 대위구상권 노출)
+   - 대물 한도 부족 (대물 1~2억 설정 시 이웃 연소 배상액 초과)
+   - 시설소유자배상 대비 **구내치료비 특약 누락** (손님 부주의 사고 무과실 치료비 보장 부재)
+3. **업종 특화 보완 특약 리스트**: 즉시 추가해야 할 특약과 권장 보장 한도`;
+
+            try {
+                const result = await callGeminiFlash(systemPrompt, text);
+                content.innerHTML = renderMarkdown(result);
+                loading.classList.add('hidden');
+                content.classList.remove('hidden');
+            } catch (err) {
+                loading.classList.add('hidden');
+                content.classList.remove('hidden');
+                content.innerHTML = `<div class="text-rose-600 text-xs">진단 중 오류가 발생했습니다: ${err.message || '네트워크 오류'}</div>`;
+            } finally {
+                btn.disabled = false;
+                btn.classList.remove('opacity-50');
+            }
+        }
+
+        function renderMarkdown(md) {
+            if (!md) return '';
+            let html = escapeHtml(md);
+
+            html = html.replace(/^### (.*$)/gim, '<h4 class="text-sm font-bold text-indigo-300 mt-3 mb-1.5 pb-1 border-b border-slate-700">$1</h4>');
+            html = html.replace(/^## (.*$)/gim, '<h3 class="text-base font-bold text-amber-400 mt-4 mb-2">$1</h3>');
+            html = html.replace(/^# (.*$)/gim, '<h2 class="text-lg font-extrabold text-white mt-4 mb-2">$1</h2>');
+
+            html = html.replace(/\*\*(.*?)\*\*/gim, '<strong class="text-amber-300 font-semibold">$1</strong>');
+            html = html.replace(/\*(.*?)\*/gim, '<em class="text-slate-300">$1</em>');
+
+            html = html.replace(/^\- (.*$)/gim, '<li class="ml-4 list-disc text-slate-300 my-0.5">$1</li>');
+
+            html = html.replace(/\n\n/g, '<div class="h-2"></div>');
+            html = html.replace(/\n/g, '<br/>');
+
+            return html;
+        }
+
+        function escapeHtml(string) {
+            const entityMap = {
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            };
+            return String(string).replace(/[&<>"']/g, s => entityMap[s]);
+        }
+
+        function copyToClipboard(text) {
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            temp.style.position = 'fixed';
+            temp.style.left = '-9999px';
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+                document.execCommand('copy');
+                showMessageModal("📋 리포트 내용이 클립보드에 복사되었습니다.");
+            } catch (e) {
+                showMessageModal("복사에 실패했습니다. 수동으로 복사해 주세요.");
+            }
+            document.body.removeChild(temp);
+        }
+
+        function showMessageModal(msg) {
+            let modal = document.getElementById('appNoticeModal');
+            if (!modal) {
+                modal = document.createElement('div');
+                modal.id = 'appNoticeModal';
+                modal.className = 'fixed inset-0 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center z-50 p-4 transition-opacity';
+                modal.innerHTML = `
+                    <div class="bg-white rounded-2xl p-5 max-w-sm w-full shadow-2xl border border-slate-200 text-center">
+                        <div class="w-10 h-10 bg-indigo-100 text-indigo-700 rounded-full flex items-center justify-center mx-auto mb-3 font-bold text-lg">💡</div>
+                        <p id="appNoticeModalText" class="text-xs sm:text-sm text-slate-800 font-medium leading-relaxed"></p>
+                        <button onclick="document.getElementById('appNoticeModal').classList.add('hidden')" class="mt-4 w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-2 rounded-xl text-xs transition">
+                            확인
+                        </button>
+                    </div>
+                `;
+                document.body.appendChild(modal);
+            }
+            document.getElementById('appNoticeModalText').textContent = msg;
+            modal.classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
