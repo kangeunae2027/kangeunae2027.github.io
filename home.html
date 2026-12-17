@@ -661,7 +661,7 @@
             <span class="text-xl">🛡️</span>
             <div>
               <div class="text-sm sm:text-base font-black leading-tight">내 집 맞춤 보장 1분 무료 진단</div>
-              <div class="text-[11px] text-white/90 font-normal">강은애 담당자 1:1 카톡 오픈채팅 즉시 상담</div>
+              <div class="text-[11px] text-white/90 font-normal">전담 플래너 1:1 카톡 오픈채팅 즉시 상담</div>
             </div>
           </div>
           <span class="text-xs bg-white/20 py-2 px-3 rounded-xl border border-white/40 font-bold shrink-0">
@@ -788,7 +788,7 @@
 
   <script>
     const MY_CONTACT = {
-      name: '강은애',
+      name: '전담 플래너',
       phone: '010-2972-1559',
       kakaoOpenChatUrl: 'https://open.kakao.com/o/sGQ1mXZi'
     };
@@ -1240,7 +1240,7 @@
         document.getElementById('display-agent-name').textContent = MY_CONTACT.name;
         document.getElementById('direct-sms-btn').setAttribute('href', smsHref);
         document.getElementById('direct-call-btn').setAttribute('href', `tel:${cleanAgentPhone}`);
-        document.getElementById('direct-call-label').textContent = `담당자에게 바로 전화하기 (${MY_CONTACT.phone})`;
+        document.getElementById('direct-call-label').textContent = '담당자에게 바로 전화하기';
 
         const kakaoBtn = document.getElementById('direct-kakao-btn');
         if (MY_CONTACT.kakaoOpenChatUrl && MY_CONTACT.kakaoOpenChatUrl.trim() !== '') {
