@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>우리 집 화재·누수 손해액 1분 진단 | 주택화재보험 센터</title>
+
+  <!-- 카카오톡 공유 미리보기용 Open Graph 태그 -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="우리 집 화재·누수 손해액 1분 진단">
+  <meta property="og:description" content="아파트 화재, 단체보험만 믿다간 수억 원 빚더미? 지금 바로 우리 집 맞춤 예상 피해액을 무료로 확인해보세요.">
+  <meta property="og:url" content="https://kangeunae2027.github.io/home.html">
+  <meta property="og:image" content="https://placehold.co/800x420/FFF5EE/F37321?text=%EC%9A%B0%EB%A6%AC+%EC%A7%91+%ED%99%94%EC%9E%AC%C2%B7%EB%88%84%EC%88%98+1%EB%B6%84+%EC%A7%84%EB%8B%A8">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Google Fonts: Pretendard-friendly Noto Sans KR -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans KR"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          colors: {
+            hwa: {
+              50: '#FFF5EE',
+              100: '#FFE8D6',
+              200: '#FFD3B0',
+              500: '#F37321',
+              600: '#E05F10',
+              700: '#C2410C'
+            },
+            ink: {
+              DEFAULT: '#0F172A',
+              soft: '#334155',
+              mute: '#64748B'
+            }
+          },
+          boxShadow: {
+            card: '0 1px 2px 0 rgba(15, 23, 42, 0.04), 0 8px 24px -12px rgba(15, 23, 42, 0.12)',
+            cta: '0 10px 24px -10px rgba(243, 115, 33, 0.55)'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Mobile In-App Browser (KakaoTalk) Optimizations */
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+    html {
+      background-color: #F1F5F9;
+    }
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+      overflow-x: hidden;
+      word-break: keep-all;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select {
+      touch-action: manipulation;
+      font-family: inherit;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .tap-scale {
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+    }
+    .tap-scale:active {
+      transform: scale(0.97);
+    }
+
+    select {
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.6rem center;
+      background-size: 1rem;
+      padding-right: 2rem;
+    }
+  </style>
+</head>
+<body class="text-ink antialiased selection:bg-hwa-500 selection:text-white">
+
+  <div class="mx-auto max-w-[430px] min-h-screen bg-[#F8FAFC] border-x border-slate-200 shadow-xl pb-32 relative">
+
+    <!-- TOP EMERGENCY ALERT TICKER -->
+    <div class="bg-hwa-500 text-white font-bold py-2.5 px-4 sticky top-0 z-40 shadow-sm flex items-center justify-between">
+      <div class="flex items-center space-x-2 truncate">
+        <span class="inline-block w-2 h-2 rounded-full bg-white animate-ping shrink-0"></span>
+        <span class="text-xs sm:text-sm tracking-tight font-extrabold text-white truncate">대법원 판례: 무과실 화재도 100% 배상책임</span>
+      </div>
+      <span class="text-[11px] bg-white/20 px-2 py-0.5 rounded-full font-bold text-white border border-white/40 shrink-0">필독</span>
+    </div>
+
+    <!-- HERO HEADER -->
+    <header class="px-5 pt-8 pb-7 relative overflow-hidden bg-white border-b border-slate-200">
+      <div class="absolute -top-16 -right-14 w-52 h-52 bg-hwa-500/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute top-32 -left-16 w-44 h-44 bg-amber-300/20 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="relative inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-hwa-50 border border-hwa-200 text-hwa-700 text-xs font-bold mb-4">
+        <span>🔥</span>
+        <span>아파트·빌라 거주자 긴급 점검</span>
+      </div>
+
+      <h1 class="relative text-2xl sm:text-[26px] font-black leading-tight tracking-tight text-ink mb-4">
+        "아파트 관리비 단체보험?<br>
+        <span class="text-hwa-500 underline decoration-hwa-200 decoration-4 underline-offset-4">
+          화재 한 번이면 전 재산과<br>전세금이 통째로 날아갑니다
+        </span>"
+      </h1>
+
+      <p class="relative text-slate-600 text-base leading-relaxed mb-6 font-medium">
+        "내 잘못 없으니 괜찮겠지?"라는 방심 하나로<br>
+        <strong class="text-ink font-bold underline decoration-red-300 decoration-2 underline-offset-2">이웃집 수억 원 배상 빚더미</strong>에 앉아 평생 신용불량자가 될 수 있습니다.
+      </p>
+
+      <div class="relative grid grid-cols-3 gap-2.5 bg-[#F8FAFC] p-4 rounded-2xl border border-slate-200">
+        <div class="text-center">
+          <p class="text-[11px] text-slate-500 font-bold">주거 화재 원인</p>
+          <p class="text-xl font-black text-hwa-500 mt-1">53.4%</p>
+          <p class="text-[11px] text-slate-500 mt-0.5">단순 부주의</p>
+        </div>
+        <div class="text-center border-x border-slate-200 px-1">
+          <p class="text-[11px] text-slate-500 font-bold">원인불명 화재</p>
+          <p class="text-xl font-black text-amber-500 mt-1">23.1%</p>
+          <p class="text-[11px] text-slate-500 mt-0.5">콘센트 먼지합선</p>
+        </div>
+        <div class="text-center">
+          <p class="text-[11px] text-slate-500 font-bold">이웃 세대 배상</p>
+          <p class="text-xl font-black text-red-600 mt-1">100%</p>
+          <p class="text-[11px] text-red-600 font-bold mt-0.5">전액 개인 채무</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION 1: TRUTH OF APARTMENT GROUP INSURANCE -->
+    <section class="px-5 py-7 bg-[#F8FAFC] border-b border-slate-200">
+      <div class="flex items-center space-x-2.5 mb-2">
+        <span class="text-2xl">⚠️</span>
+        <div>
+          <h2 class="text-lg sm:text-xl font-black text-ink tracking-tight">아파트 관리비 단체보험의 치명적 함정 3가지</h2>
+        </div>
+      </div>
+      <p class="text-sm text-slate-500 mb-5 leading-normal">
+        매월 관리비로 몇 백 원씩 내는 단체보험, 과연 내 집과 내 가족을 지켜줄 수 있을까요?
+      </p>
+
+      <div class="space-y-3.5">
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-card">
+          <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-100">
+            <div class="flex items-center space-x-2">
+              <span class="w-6 h-6 rounded-full bg-red-50 text-red-500 flex items-center justify-center text-xs font-black border border-red-200 shrink-0">✕</span>
+              <span class="text-sm font-bold text-ink">시세 8억 아파트 전액 보장?</span>
+            </div>
+            <span class="text-xs px-2.5 py-0.5 bg-red-50 text-red-600 rounded-full font-bold border border-red-200 shrink-0">절대 불가</span>
+          </div>
+          <p class="mt-2.5 text-sm text-slate-600 leading-relaxed bg-[#F8FAFC] p-3 rounded-xl border-l-4 border-red-400">
+            <strong class="text-hwa-700">팩트 폭로:</strong> 시세가 아닌 수십 년 감가상각된 순수 건축원가만 계산합니다. 8억 아파트가 타버려도 보상금은 <strong class="text-ink">고작 5천~8천만 원 수준</strong>에 불과해 내 집 복구 자체가 불가능합니다.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-card">
+          <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-100">
+            <div class="flex items-center space-x-2">
+              <span class="w-6 h-6 rounded-full bg-red-50 text-red-500 flex items-center justify-center text-xs font-black border border-red-200 shrink-0">✕</span>
+              <span class="text-sm font-bold text-ink">이웃집 피해도 단체보험으로 해결?</span>
+            </div>
+            <span class="text-xs px-2.5 py-0.5 bg-red-50 text-red-600 rounded-full font-bold border border-red-200 shrink-0">파산 위기</span>
+          </div>
+          <p class="mt-2.5 text-sm text-slate-600 leading-relaxed bg-[#F8FAFC] p-3 rounded-xl border-l-4 border-red-400">
+            <strong class="text-hwa-700">팩트 폭로:</strong> 단체보험 대물배상 한도는 고작 1천~3천만 원. 윗집·아랫집 소화수 침수 및 그을음 피해가 1~2억 원을 넘어가면 <strong class="text-red-600">초과분은 전액 개인 재산 압류 및 급여 압류</strong>로 집행됩니다.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-card">
+          <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-100">
+            <div class="flex items-center space-x-2">
+              <span class="w-6 h-6 rounded-full bg-red-50 text-red-500 flex items-center justify-center text-xs font-black border border-red-200 shrink-0">✕</span>
+              <span class="text-sm font-bold text-ink">내 가전제품, 호텔비, 실화 벌금?</span>
+            </div>
+            <span class="text-xs px-2.5 py-0.5 bg-red-50 text-red-600 rounded-full font-bold border border-red-200 shrink-0">보장 0원</span>
+          </div>
+          <p class="mt-2.5 text-sm text-slate-600 leading-relaxed bg-[#F8FAFC] p-3 rounded-xl border-l-4 border-red-400">
+            <strong class="text-hwa-700">팩트 폭로:</strong> 집안 가재도구(TV, 냉장고 등), 당장 길거리에 나앉았을 때 체류할 호텔비, 국가에 내야 하는 실화죄 벌금(최대 1,500만 원)은 단체보험에서 <strong class="text-ink underline">단 10원도 지급되지 않습니다.</strong>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: INTERACTIVE FIRE DAMAGE CALCULATOR -->
+    <section class="px-5 py-8 bg-gradient-to-b from-hwa-50 via-[#F8FAFC] to-[#F8FAFC] border-b border-slate-200" id="calc-section">
+      <div class="text-center mb-6">
+        <span class="inline-block bg-white text-hwa-600 border border-hwa-200 text-[11px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider mb-2.5 shadow-sm">
+          Real-Time Damage Simulator
+        </span>
+        <h2 class="text-xl sm:text-2xl font-black text-ink leading-tight">
+          우리 집 불나면 빚이 얼마 생길까?
+        </h2>
+        <p class="text-sm text-slate-500 mt-1.5">
+          주택 조건과 평수를 누르면 실시간 예상 피해액이 계산됩니다.
+        </p>
+      </div>
+
+      <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-card space-y-5">
+        <div>
+          <label class="block text-sm font-black text-ink mb-2.5 flex items-center justify-between">
+            <span>1. 주택 유형 선택</span>
+            <span class="text-xs text-hwa-500 font-normal">터치하여 변경</span>
+          </label>
+          <div class="grid grid-cols-3 gap-2" id="housing-group">
+            <button type="button" data-val="apt" class="housing-opt py-3 px-2 rounded-xl text-sm font-bold border transition-all text-center tap-scale bg-hwa-500 text-white border-hwa-500 shadow-sm">
+              🏢 아파트
+            </button>
+            <button type="button" data-val="villa" class="housing-opt py-3 px-2 rounded-xl text-sm font-bold border transition-all text-center tap-scale bg-white text-slate-600 border-slate-200">
+              🏡 빌라·다세대
+            </button>
+            <button type="button" data-val="house" class="housing-opt py-3 px-2 rounded-xl text-sm font-bold border transition-all text-center tap-scale bg-white text-slate-600 border-slate-200">
+              🏠 단독주택
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex justify-between items-center mb-2.5">
+            <label class="text-sm font-black text-ink">2. 주택 평형</label>
+            <span id="pyung-label" class="text-sm font-black text-hwa-700 bg-hwa-50 px-2.5 py-1 rounded-lg border border-hwa-200">32평형 (84㎡)</span>
+          </div>
+          <div class="grid grid-cols-4 gap-1.5" id="pyung-group">
+            <button type="button" data-val="20" class="pyung-opt py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition-all tap-scale bg-white text-slate-600 border-slate-200">20평형</button>
+            <button type="button" data-val="25" class="pyung-opt py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition-all tap-scale bg-white text-slate-600 border-slate-200">25평형</button>
+            <button type="button" data-val="32" class="pyung-opt py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition-all tap-scale bg-hwa-500 text-white border-hwa-500 shadow-sm">32평형</button>
+            <button type="button" data-val="45" class="pyung-opt py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition-all tap-scale bg-white text-slate-600 border-slate-200">45평형+</button>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-black text-ink mb-2.5">3. 인테리어 &amp; 가전 수준</label>
+          <div class="grid grid-cols-2 gap-2" id="furnish-group">
+            <button type="button" data-val="standard" class="furnish-opt py-3 px-3 rounded-xl text-xs sm:text-sm font-bold border text-left tap-scale bg-hwa-500 text-white border-hwa-500 shadow-sm">
+              <div class="font-black text-sm">표준형 가구·가전</div>
+              <div class="text-xs opacity-85 mt-0.5">일반 3~4인 가정 살림</div>
+            </button>
+            <button type="button" data-val="premium" class="furnish-opt py-3 px-3 rounded-xl text-xs sm:text-sm font-bold border text-left tap-scale bg-white text-slate-600 border-slate-200">
+              <div class="font-black text-sm">고급 인테리어·대형가전</div>
+              <div class="text-xs opacity-85 mt-0.5">원목마루/대형TV/수입가구</div>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-black text-ink mb-2.5">4. 거주 및 소유 형태</label>
+          <div class="grid grid-cols-2 gap-2" id="owner-group">
+            <button type="button" data-val="owner" class="owner-opt py-3 px-3 rounded-xl text-xs sm:text-sm font-bold border text-center tap-scale bg-hwa-500 text-white border-hwa-500 shadow-sm">
+              🔑 자가 소유 거주
+            </button>
+            <button type="button" data-val="tenant" class="owner-opt py-3 px-3 rounded-xl text-xs sm:text-sm font-bold border text-center tap-scale bg-white text-slate-600 border-slate-200">
+              📄 전세 / 월세 세입자
+            </button>
+          </div>
+        </div>
+
+        <button id="recalc-btn" class="w-full py-4 px-4 rounded-xl font-black text-base bg-gradient-to-r from-hwa-500 to-hwa-600 text-white shadow-cta tap-scale flex items-center justify-center space-x-2">
+          <span>🚨</span>
+          <span>우리 집 예상 손해액 정밀 산출하기</span>
+        </button>
+      </div>
+
+      <!-- RESULT HIGHLIGHT CARD -->
+      <div id="sim-result-card" class="mt-6 space-y-4">
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-card text-center relative overflow-hidden">
+          <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-hwa-500 via-amber-400 to-hwa-500"></div>
+          <div class="absolute -right-4 -bottom-4 text-7xl opacity-[0.06] select-none">🔥</div>
+          <span class="text-[11px] font-black text-hwa-700 uppercase tracking-widest bg-hwa-50 px-3 py-1 rounded-full border border-hwa-200">
+            총 예상 화재 피해액
+          </span>
+
+          <div class="my-3">
+            <span id="txt-total-loss" class="text-3xl sm:text-4xl font-black text-ink">
+              3억 7,800만 원
+            </span>
+          </div>
+
+          <div class="p-3 bg-red-50 rounded-xl border border-red-200 text-sm text-red-700 leading-snug">
+            ⚠️ 단체보험만 있을 때 내 주머니에서 갚아야 할 빚:<br>
+            <strong id="txt-debt-bomb" class="text-lg font-black text-red-600 mt-1 inline-block">약 3억 3,300만 원 빚더미</strong>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-card space-y-3.5">
+          <div class="flex items-center justify-between pb-2.5 border-b border-slate-100">
+            <h3 class="text-sm font-black text-ink flex items-center space-x-1.5">
+              <span>📊</span>
+              <span>손해 항목별 상세 견적</span>
+            </h3>
+            <span class="text-xs text-slate-400">손해보험 손해사정 기준</span>
+          </div>
+
+          <div class="flex justify-between items-center text-sm">
+            <span class="text-slate-600 flex items-center">
+              <span class="w-2.5 h-2.5 rounded-full bg-red-500 mr-2 shrink-0"></span>
+              자택 건물 철거 및 마감 복구
+            </span>
+            <span id="loss-building" class="font-bold text-ink font-mono">1억 1,200만 원</span>
+          </div>
+
+          <div class="flex justify-between items-center text-sm">
+            <span class="text-slate-600 flex items-center">
+              <span class="w-2.5 h-2.5 rounded-full bg-hwa-500 mr-2 shrink-0"></span>
+              가재도구 전소 (가전·가구·의류)
+            </span>
+            <span id="loss-furniture" class="font-bold text-ink font-mono">6,400만 원</span>
+          </div>
+
+          <div class="flex justify-between items-center text-sm">
+            <span class="text-slate-600 flex items-center">
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-400 mr-2 shrink-0"></span>
+              이웃집 배상 (소화수·그을음 피해)
+            </span>
+            <span id="loss-neighbors" class="font-bold text-red-600 font-mono">1억 5,000만 원</span>
+          </div>
+
+          <div class="flex justify-between items-center text-sm">
+            <span class="text-slate-600 flex items-center">
+              <span class="w-2.5 h-2.5 rounded-full bg-blue-400 mr-2 shrink-0"></span>
+              호텔/식대 임시생활비 (복구 60일)
+            </span>
+            <span id="loss-hotel" class="font-bold text-ink font-mono">1,500만 원</span>
+          </div>
+
+          <div class="flex justify-between items-center text-sm">
+            <span class="text-slate-600 flex items-center">
+              <span class="w-2.5 h-2.5 rounded-full bg-purple-400 mr-2 shrink-0"></span>
+              형법 제170조 실화죄 벌금
+            </span>
+            <span id="loss-fine" class="font-bold text-ink font-mono">1,500만 원</span>
+          </div>
+
+          <div id="tenant-alert-box" class="hidden p-3 bg-amber-50 border border-amber-300 rounded-xl text-xs text-amber-800 leading-relaxed mt-2">
+            ⚠️ <strong>전·월세 세입자 주의:</strong> 집주인 보험사는 집주인에게 먼저 보상한 후, 과실이 있는 세입자에게 <strong>전액 구상권 소송</strong>을 걸어 전세보증금과 급여를 전액 압류합니다!
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-card">
+          <div class="text-center mb-3">
+            <h4 class="text-sm font-black text-ink">최종 본인 주머니 부담액 비교</h4>
+            <p class="text-xs text-slate-500 mt-0.5">단체보험만 믿었을 때 vs 개별 화재보험 가입 시</p>
+          </div>
+
+          <div class="relative h-48 w-full">
+            <canvas id="lossComparisonChart"></canvas>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 mt-4 pt-3 border-t border-slate-100 text-center">
+            <div class="p-2.5 bg-red-50 rounded-xl border border-red-200">
+              <p class="text-xs text-slate-500 font-medium">아파트 단체보험만</p>
+              <p id="label-debt-val" class="text-base font-black text-red-600 mt-0.5">3억 3,300만 원</p>
+              <p class="text-[11px] text-red-500 font-bold mt-0.5">내 통장 빚더미 파산</p>
+            </div>
+            <div class="p-2.5 bg-emerald-50 rounded-xl border border-emerald-200">
+              <p class="text-xs text-emerald-700 font-bold">개별 화재보험 가입</p>
+              <p class="text-base font-black text-emerald-600 mt-0.5">0 원 (전액 보상)</p>
+              <p class="text-[11px] text-emerald-600 font-bold mt-0.5">보험사 한도 내 해결</p>
+            </div>
+          </div>
+
+          <button id="btn-kakao-share" class="w-full mt-4 py-3.5 rounded-xl font-black text-sm bg-[#FEE500] text-[#191919] shadow-sm tap-scale flex items-center justify-center space-x-2 border border-yellow-400/80 transition-all hover:bg-yellow-300">
+            <svg viewBox="0 0 100 100" class="w-5 h-5 fill-current"><path d="M50 11C24.6 11 4 27.1 4 47c0 12.8 8.1 24.1 20.6 31.1-1.6 5.8-5.7 20.3-5.9 21.1-.3 1.3 1 1.7 1.9 1.1 1.3-.8 14.5-9.6 20.2-13.4 3 .4 6.1.6 9.2.6 25.4 0 46-16.1 46-36S75.4 11 50 11z"/></svg>
+            <span>이 진단 결과 카카오톡으로 공유하기</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: 3 REAL COURT PRECEDENT CASES -->
+    <section class="px-5 py-8 bg-[#F8FAFC] border-b border-slate-200">
+      <div class="mb-4">
+        <span class="text-[11px] font-black text-hwa-700 bg-white px-3 py-1 rounded-full border border-hwa-200 shadow-sm">
+          ⚖️ 대법원 확정 판례
+        </span>
+        <h2 class="text-xl font-black text-ink mt-2 leading-tight">
+          "내 잘못 없어도 수억 원 배상?"<br>억울한 법원 판결 3선
+        </h2>
+        <p class="text-sm text-slate-500 mt-1">화재는 억울해도 법적 배상 책임을 피해갈 수 없습니다.</p>
+      </div>
+
+      <div class="flex space-x-1.5 mb-3.5 bg-white p-1.5 rounded-xl border border-slate-200" id="case-tab-group">
+        <button type="button" data-case="0" class="case-tab active-case-btn flex-1 py-2.5 text-xs sm:text-sm font-black rounded-lg transition-all text-center bg-hwa-500 text-white border border-hwa-500 shadow-sm">
+          1. 먼지 트래킹
+        </button>
+        <button type="button" data-case="1" class="case-tab flex-1 py-2.5 text-xs sm:text-sm font-black rounded-lg transition-all text-center text-slate-500 border border-transparent hover:text-ink">
+          2. 윗집 소화수
+        </button>
+        <button type="button" data-case="2" class="case-tab flex-1 py-2.5 text-xs sm:text-sm font-black rounded-lg transition-all text-center text-slate-500 border border-transparent hover:text-ink">
+          3. 세입자 구상권
+        </button>
+      </div>
+
+      <div id="case-content-box" class="bg-white rounded-2xl p-5 border border-slate-200 shadow-card">
+        <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
+          <span id="case-badge" class="text-xs font-black text-hwa-700 bg-hwa-50 px-2.5 py-1 rounded-md border border-hwa-200">
+            사례 1: 대법원 확정 판례
+          </span>
+          <span id="case-ruling" class="text-sm font-black text-red-600 text-right">1억 4,000만 원 배상 판결</span>
+        </div>
+
+        <h3 id="case-headline" class="text-base font-black text-ink mt-3 mb-2 leading-snug">
+          "외출 중 냉장고 뒤 콘센트 먼지 합선... 내 집도 탔는데 이웃집 1억 4천 배상?"
+        </h3>
+
+        <p id="case-narrative" class="text-sm text-slate-600 leading-relaxed mb-3.5">
+          콘센트에 쌓인 미세 먼지와 습기로 인한 전기 트래킹(합선) 현상으로 화재 발생. 거주자의 고의나 과실이 없었음에도 법원은 <strong class="text-ink">「공작물 소유자 및 점유자 무과실 책임」</strong>을 인정하여 위층 2세대와 아래층 1세대의 도배, 가구 그을음 및 소화수 피해 1억 4천만 원을 전액 배상하라고 판결했습니다.
+        </p>
+
+        <div id="case-legal-tip" class="bg-[#F8FAFC] p-3 rounded-xl border-l-4 border-hwa-500 text-xs text-slate-600 leading-relaxed">
+          💡 <strong class="text-hwa-700">법적 핵심:</strong> 2009년 실화책임법 개정으로 단순 부주의나 자연 노후 배선 화재라도 이웃집에 피해를 주면 민법 제750조에 의해 100% 손해배상 채무를 집니다.
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: EVERYDAY BENEFIT SPECIAL EXHIBITION -->
+    <section class="px-5 py-8 bg-white border-b border-slate-200">
+
+      <div class="text-center mb-6">
+        <span class="inline-block bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider mb-2.5">
+          불 안 나도 매년 본전 뽑는 실생활 특약
+        </span>
+        <h2 class="text-xl sm:text-2xl font-black text-ink leading-tight">
+          화재 평생 안 나도 돈 버는<br>3대 일상 보장 체험관
+        </h2>
+        <p class="text-sm text-slate-500 mt-1.5">
+          가전 수리비, 누수 마루 교체, 호텔 숙박비로 보험료 이상을 챙깁니다.
+        </p>
+      </div>
+
+      <!-- FEATURE A: 가전제품 고장수리비 -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 mb-6 shadow-card">
+        <div class="flex items-start justify-between gap-2 mb-3">
+          <div class="flex items-center space-x-2">
+            <span class="text-2xl">📺</span>
+            <div>
+              <h3 class="text-base font-black text-ink">가전제품 고장수리비 특약</h3>
+              <p class="text-xs text-emerald-600 font-bold">자기부담금 2만 원 빼고 실손 전액 지원!</p>
+            </div>
+          </div>
+          <span class="text-[11px] bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-full font-bold border border-emerald-200 shrink-0">연 100만 한도</span>
+        </div>
+
+        <p class="text-xs sm:text-sm text-slate-600 mb-4 leading-relaxed">
+          제조사 공식 A/S센터 수리 시, 기판·패널·컴프레서 교체 견적에서 <strong class="text-ink">고객 부담 2만 원</strong>만 내면 나머지는 보험금으로 즉시 계좌 입금됩니다.
+        </p>
+
+        <div class="grid grid-cols-2 gap-2 mb-4 p-1 bg-[#F8FAFC] rounded-xl border border-slate-200" id="appliance-category-group">
+          <button type="button" id="tab-app-7" class="py-2.5 px-3 rounded-lg text-xs sm:text-sm font-black transition-all tap-scale bg-hwa-500 text-white border border-hwa-500 shadow-sm">
+            ⭐ 7대 가전 보장 (핵심)
+          </button>
+          <button type="button" id="tab-app-32" class="py-2.5 px-3 rounded-lg text-xs sm:text-sm font-black transition-all tap-scale text-slate-500 border border-transparent hover:text-ink">
+            🔥 32대 가전 풀패키지 (전체)
+          </button>
+        </div>
+
+        <div class="bg-[#F8FAFC] p-3.5 rounded-xl border border-slate-200 mb-4">
+          <div class="flex items-center justify-between mb-2 gap-2">
+            <span id="app-list-title" class="text-xs font-black text-hwa-700">
+              📌 7대 핵심 가전 대상 품목:
+            </span>
+            <span id="app-list-count" class="text-[11px] text-slate-500 font-mono shrink-0">총 7개 품목</span>
+          </div>
+
+          <div id="app-tags-container" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <div class="bg-white p-4 rounded-xl border border-slate-200">
+          <div class="text-xs font-bold text-slate-500 mb-2">💡 실제 고장 수리비 터치 확인:</div>
+
+          <div class="grid grid-cols-3 gap-1.5 mb-3" id="repair-calc-selector">
+            <button type="button" data-repair="tv" class="repair-btn py-2 px-1 text-center rounded-lg border text-xs font-bold transition-all bg-emerald-50 border-emerald-500 text-emerald-700">
+              🖥️ TV 패널
+            </button>
+            <button type="button" data-repair="fridge" class="repair-btn py-2 px-1 text-center rounded-lg border text-xs font-bold transition-all bg-white border-slate-200 text-slate-500">
+              ❄️ 냉장고 모터
+            </button>
+            <button type="button" data-repair="ac" class="repair-btn py-2 px-1 text-center rounded-lg border text-xs font-bold transition-all bg-white border-slate-200 text-slate-500">
+              💨 에어컨 컴프
+            </button>
+          </div>
+
+          <div class="space-y-1.5 text-xs sm:text-sm">
+            <div class="flex justify-between text-slate-600">
+              <span>공식 서비스센터 견적:</span>
+              <span id="repair-total-cost" class="font-bold text-ink font-mono">850,000 원</span>
+            </div>
+            <div class="flex justify-between text-slate-500">
+              <span>고객 본인 실부담금:</span>
+              <span class="font-bold text-red-500">딱 20,000 원</span>
+            </div>
+            <div class="pt-2 border-t border-slate-100 flex justify-between items-center text-sm sm:text-base">
+              <span class="font-black text-emerald-700">보험금 실지급액:</span>
+              <span id="repair-payout" class="font-black text-emerald-600 font-mono text-base sm:text-lg">830,000 원</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FEATURE B: 급배수시설 누출 손해 -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 mb-6 shadow-card">
+        <div class="flex items-start justify-between gap-2 mb-3">
+          <div class="flex items-center space-x-2">
+            <span class="text-2xl">💧</span>
+            <div>
+              <h3 class="text-base font-black text-ink">급배수시설 누출 손해</h3>
+              <p class="text-xs text-blue-600 font-bold">최대 1,000만 원 한도 (우리 집 바닥 교체)</p>
+            </div>
+          </div>
+          <span class="text-[11px] bg-blue-50 text-blue-700 px-2.5 py-1 rounded-full font-bold border border-blue-200 shrink-0">필수 특약</span>
+        </div>
+
+        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+          아파트와 빌라에서 불보다 훨씬 자주 일어나는 생활 재난이 바로 <strong class="text-ink">'누수'</strong>입니다. 일상에서 흔히 겪는 3대 누수 피해를 완벽히 실손 지원합니다.
+        </p>
+
+        <div class="space-y-3">
+          <div class="bg-[#F8FAFC] p-3.5 rounded-xl border border-slate-200">
+            <div class="flex items-center space-x-2 mb-1.5">
+              <span class="text-base">❄️</span>
+              <h4 class="text-xs sm:text-sm font-bold text-ink">1. 한겨울 베란다 보일러 배관 동파 파열</h4>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              영하 날씨에 노출된 온수 배관이 찢어져 쏟아진 물로 <strong class="text-ink">거실 원목마루 전체가 썩고 부풀어 오름</strong> + 아랫집 안방 천장 실크벽지 곰팡이 침수 피해 발생.
+            </p>
+            <div class="mt-2 text-[11px] text-emerald-700 font-bold">
+              👉 우리 집 마루 전체 철거·재시공 비용 및 아랫집 도배 배상 전액 보상!
+            </div>
+          </div>
+
+          <div class="bg-[#F8FAFC] p-3.5 rounded-xl border border-slate-200">
+            <div class="flex items-center space-x-2 mb-1.5">
+              <span class="text-base">🧺</span>
+              <h4 class="text-xs sm:text-sm font-bold text-ink">2. 세탁기 배수 호스 연결부 이탈 역류</h4>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              외출 중 세탁기 배수 호스가 빠져 다용도실에 물이 가득 차 바닥 틈을 타고 <strong class="text-ink">아랫집 거실 천장 조명 합선 및 벽지 침수</strong>.
+            </p>
+            <div class="mt-2 text-[11px] text-emerald-700 font-bold">
+              👉 가족일상생활배상책임 및 급배수 특약으로 피해액 400만 원 전액 처리!
+            </div>
+          </div>
+
+          <div class="bg-[#F8FAFC] p-3.5 rounded-xl border border-slate-200">
+            <div class="flex items-center space-x-2 mb-1.5">
+              <span class="text-base">🚰</span>
+              <h4 class="text-xs sm:text-sm font-bold text-ink">3. 싱크대 하부 온수 밸브 부식 미세 누수</h4>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              눈에 안 보이는 싱크대 안쪽 밸브에서 몇 주간 방울방울 새어 나온 물로 <strong class="text-ink">싱크대 하부장 전체가 썩고 악취 발생</strong>.
+            </p>
+            <div class="mt-2 text-[11px] text-emerald-700 font-bold">
+              👉 싱크대 장 교체 및 바닥 방수 공사비 최대 1,000만 원 한도 지원!
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FEATURE C: 1일 25만 원 임시생활비 -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-card">
+        <div class="flex items-start justify-between gap-2 mb-3">
+          <div class="flex items-center space-x-2">
+            <span class="text-2xl">🏨</span>
+            <div>
+              <h3 class="text-base font-black text-ink">1일 25만 원 임시생활비</h3>
+              <p class="text-xs text-amber-600 font-bold">호텔 숙박비 + 가족 식대 실손 지원!</p>
+            </div>
+          </div>
+          <span class="text-[11px] bg-amber-50 text-amber-700 px-2.5 py-1 rounded-full font-bold border border-amber-200 shrink-0">최대 90일</span>
+        </div>
+
+        <div class="bg-amber-50 border border-amber-200 p-3 rounded-xl mb-3.5 text-xs sm:text-sm text-amber-900 leading-relaxed">
+          📢 <strong>왜 임시생활비가 반드시 필요할까요?</strong><br>
+          화재 그을음 청소나 누수 바닥 공사를 하려면 <strong>최소 7일에서 3주간 집을 완전히 비워야</strong> 합니다. 찜질방이나 친척집 눈치 볼 필요 없이 온 가족이 쾌적한 비즈니스 호텔에서 머물 수 있습니다.
+        </div>
+
+        <div class="bg-[#F8FAFC] p-4 rounded-xl border border-slate-200 font-mono text-xs sm:text-sm space-y-2.5">
+          <div class="flex justify-between text-slate-500 pb-2 border-b border-dashed border-slate-300 gap-2">
+            <span class="font-sans font-bold text-ink">[누수 마루 복구 7일 체류 영수증 예시]</span>
+            <span class="text-amber-600 font-bold shrink-0">4인 가족 기준</span>
+          </div>
+
+          <div class="flex justify-between text-slate-600 gap-2">
+            <span class="font-sans">호텔 객실료 (1박 18만 원 × 7일)</span>
+            <span class="font-bold shrink-0">1,260,000 원</span>
+          </div>
+          <div class="flex justify-between text-slate-600 gap-2">
+            <span class="font-sans">가족 외식비 지원 (1일 7만 원 × 7일)</span>
+            <span class="font-bold shrink-0">490,000 원</span>
+          </div>
+
+          <div class="pt-2.5 border-t border-slate-200 flex justify-between items-center text-sm sm:text-base gap-2">
+            <span class="font-sans font-black text-ink">화재보험사 지급 총액:</span>
+            <span class="font-black text-emerald-600 font-mono text-base sm:text-lg shrink-0">1,750,000 원</span>
+          </div>
+          <div class="text-[11px] text-slate-500 font-sans text-right pt-1">
+            * 최대 90일 체류 시 <strong class="text-amber-700">최대 2,250만 원 한도</strong> 전액 지원
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: COST COMPARISON & VALUE PROPOSITION -->
+    <section class="px-5 py-8 bg-gradient-to-b from-hwa-50 to-[#F8FAFC] border-b border-slate-200 text-center">
+      <div class="max-w-xs mx-auto">
+        <span class="text-[11px] font-black text-hwa-700 bg-white px-3 py-1 rounded-full border border-hwa-200 shadow-sm">
+          커피 2~3잔 값의 기적
+        </span>
+        <h2 class="text-xl font-black text-ink mt-3 leading-snug">
+          "수억 원 빚더미 막는 비용,<br>
+          <span class="text-hwa-500 underline decoration-hwa-200 decoration-4 underline-offset-2">한 달 딱 1~2만 원대</span>입니다."
+        </h2>
+
+        <div class="my-5 p-5 rounded-2xl bg-white border border-slate-200 shadow-card">
+          <p class="text-xs text-slate-500 font-bold">아파트 32평 기준 평균 설계 보험료</p>
+          <p class="text-3xl sm:text-4xl font-black text-ink mt-1.5">
+            월 <span class="text-hwa-500">10,000원대~</span>
+          </p>
+          <p class="text-xs text-slate-500 mt-2 leading-relaxed">
+            건물 복구 2억 + 가재도구 5천 + 이웃배상 20억 + 32대 가전 수리비 + 1일 25만 임시거주비 전원 포함
+          </p>
+        </div>
+
+        <p class="text-sm text-slate-600 leading-relaxed">
+          오늘 커피 몇 잔만 아끼면 평생 모은 소중한 내 집과 가족의 미래를 안전하게 지킬 수 있습니다.
+        </p>
+      </div>
+    </section>
+
+    <!-- STICKY BOTTOM FLOATING BAR -->
+    <div class="fixed bottom-0 left-0 right-0 z-50 p-3.5 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-8px_24px_-16px_rgba(15,23,42,0.25)]">
+      <div class="max-w-[430px] mx-auto">
+        <button id="open-cta-modal" class="w-full py-4 px-4 rounded-2xl font-black text-base bg-gradient-to-r from-hwa-500 to-hwa-600 text-white shadow-cta flex items-center justify-between tap-scale">
+          <div class="flex items-center space-x-2.5 text-left">
+            <span class="text-xl">🛡️</span>
+            <div>
+              <div class="text-sm sm:text-base font-black leading-tight">내 집 맞춤 보장 1분 무료 진단</div>
+              <div class="text-[11px] text-white/90 font-normal">강은애 담당자 1:1 카톡 오픈채팅 즉시 상담</div>
+            </div>
+          </div>
+          <span class="text-xs bg-white/20 py-2 px-3 rounded-xl border border-white/40 font-bold shrink-0">
+            신청 ➔
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <!-- INTERACTIVE LEAD CONSULTATION MODAL -->
+    <div id="lead-modal" class="fixed inset-0 z-50 bg-[#0F172A]/50 backdrop-blur-sm hidden flex items-end sm:items-center justify-center p-0 sm:p-4 transition-opacity duration-300">
+      <div class="bg-white border border-slate-200 rounded-t-3xl sm:rounded-3xl w-full max-w-[420px] p-5 sm:p-6 shadow-2xl relative max-h-[92vh] overflow-y-auto">
+
+        <button id="close-modal" class="absolute top-4 right-4 text-slate-400 hover:text-ink text-lg w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center border border-slate-200">
+          ✕
+        </button>
+
+        <div class="text-center pt-2 pb-4 border-b border-slate-100">
+          <div class="inline-flex items-center space-x-1.5 text-xs text-hwa-700 font-bold bg-hwa-50 px-3 py-1 rounded-full mb-2 border border-hwa-200">
+            <span>⚡</span>
+            <span>전문 손해사정 플래너 1:1 맞춤 분석</span>
+          </div>
+          <h3 class="text-xl font-black text-ink">우리 집 화재보험 1분 맞춤 진단</h3>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1">
+            주택 주소와 평형에 맞는 최저 보험료와 필수 특약을 즉시 비교 분석해 드립니다.
+          </p>
+        </div>
+
+        <form id="lead-form" class="mt-4 space-y-4" onsubmit="return false;">
+          <div>
+            <label class="block text-xs sm:text-sm font-bold text-ink mb-1.5">거주 주택 유형 및 평수</label>
+            <div class="grid grid-cols-2 gap-2">
+              <select id="modal-house" class="bg-[#F8FAFC] border border-slate-200 text-ink text-xs sm:text-sm rounded-xl p-3 focus:outline-none focus:border-hwa-500 focus:ring-2 focus:ring-hwa-100">
+                <option value="apt">🏢 아파트</option>
+                <option value="villa">🏡 빌라·다세대</option>
+                <option value="house">🏠 단독주택</option>
+              </select>
+              <select id="modal-pyung" class="bg-[#F8FAFC] border border-slate-200 text-ink text-xs sm:text-sm rounded-xl p-3 focus:outline-none focus:border-hwa-500 focus:ring-2 focus:ring-hwa-100">
+                <option value="20">20평형 이하</option>
+                <option value="25">25평형</option>
+                <option value="32" selected>32평형 (84㎡)</option>
+                <option value="45">40평형 이상</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs sm:text-sm font-bold text-ink mb-1.5">소유 구분 (필수)</label>
+            <div class="grid grid-cols-2 gap-2">
+              <label class="flex items-center justify-center p-3 rounded-xl border border-slate-200 bg-[#F8FAFC] text-xs sm:text-sm text-slate-700 cursor-pointer has-[:checked]:border-hwa-500 has-[:checked]:bg-hwa-50 has-[:checked]:text-hwa-700 font-bold">
+                <input type="radio" name="modal_owner_radio" value="owner" checked class="mr-2 accent-hwa-500"> 자가 소유
+              </label>
+              <label class="flex items-center justify-center p-3 rounded-xl border border-slate-200 bg-[#F8FAFC] text-xs sm:text-sm text-slate-700 cursor-pointer has-[:checked]:border-hwa-500 has-[:checked]:bg-hwa-50 has-[:checked]:text-hwa-700 font-bold">
+                <input type="radio" name="modal_owner_radio" value="tenant" class="mr-2 accent-hwa-500"> 전·월세 세입자
+              </label>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs sm:text-sm font-bold text-ink mb-1.5">고객 성함</label>
+            <input type="text" id="modal-client-name" placeholder="홍길동" required class="w-full bg-[#F8FAFC] border border-slate-200 text-ink text-sm rounded-xl p-3 focus:outline-none focus:border-hwa-500 focus:ring-2 focus:ring-hwa-100 placeholder:text-slate-400">
+          </div>
+
+          <div>
+            <label class="block text-xs sm:text-sm font-bold text-ink mb-1.5">휴대폰 번호 (견적 알림톡 수신)</label>
+            <input type="tel" id="modal-client-phone" placeholder="010-1234-5678" maxlength="13" required class="w-full bg-[#F8FAFC] border border-slate-200 text-ink text-sm rounded-xl p-3 focus:outline-none focus:border-hwa-500 focus:ring-2 focus:ring-hwa-100 placeholder:text-slate-400 font-mono">
+          </div>
+
+          <div class="flex items-start space-x-2 pt-1">
+            <input type="checkbox" id="modal-privacy" checked class="mt-1 accent-hwa-500 rounded">
+            <label for="modal-privacy" class="text-xs text-slate-500 leading-snug">
+              [필수] 맞춤 보장 한도 산출 및 카카오톡 안내 메시지 전송을 위한 개인정보 수집에 동의합니다.
+            </label>
+          </div>
+
+          <button type="button" id="submit-lead" class="w-full py-4 rounded-xl font-black text-base bg-gradient-to-r from-hwa-500 to-hwa-600 text-white shadow-cta tap-scale flex items-center justify-center space-x-2">
+            <span>💬</span>
+            <span>담당자에게 진단 결과 즉시 보내기 ➔</span>
+          </button>
+        </form>
+
+        <!-- Success Screen inside Modal -->
+        <div id="modal-success-box" class="hidden text-center py-6 space-y-3.5">
+          <div class="w-16 h-16 bg-emerald-50 border-2 border-emerald-500 text-emerald-600 rounded-full flex items-center justify-center mx-auto text-3xl">
+            ✓
+          </div>
+          <h4 class="text-xl font-black text-ink">진단 내용 준비가 완료되었습니다!</h4>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            <strong class="text-hwa-700">우리 집 맞춤 진단 내용</strong>이 자동 복사되었습니다.<br>
+            아래 버튼을 눌러 담당자(<span id="display-agent-name" class="font-bold text-ink"></span>) 채팅방에 붙여넣기 해주세요!
+          </p>
+
+          <div class="space-y-2 pt-1">
+            <a id="direct-kakao-btn" href="#" target="_blank" rel="noopener noreferrer" class="hidden w-full py-3.5 px-4 rounded-xl bg-[#FEE500] text-[#191919] text-sm font-black shadow-sm flex items-center justify-center space-x-2 tap-scale">
+              <span>💬</span>
+              <span>카카오톡 오픈채팅으로 상담 보내기</span>
+            </a>
+
+            <a id="direct-sms-btn" href="#" class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-hwa-500 to-hwa-600 text-white text-sm font-black shadow-cta flex items-center justify-center space-x-2 tap-scale">
+              <span>✉️</span>
+              <span>문자로 진단 내용 바로 보내기</span>
+            </a>
+
+            <a id="direct-call-btn" href="#" class="w-full py-3.5 px-4 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-700 text-sm font-bold flex items-center justify-center space-x-2 tap-scale">
+              <span>📞</span>
+              <span id="direct-call-label">담당자에게 바로 전화하기</span>
+            </a>
+          </div>
+
+          <button id="modal-success-close" class="w-full py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold border border-slate-200 transition-all">
+            닫기
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- FLOATING TOAST NOTIFICATION -->
+    <div id="toast-notify" class="fixed top-14 left-1/2 -translate-x-1/2 z-50 bg-white border border-hwa-300 text-ink text-xs sm:text-sm px-4 py-2.5 rounded-full shadow-xl transition-all duration-300 opacity-0 pointer-events-none flex items-center space-x-2 max-w-[92%]">
+      <span id="toast-icon">✨</span>
+      <span id="toast-text" class="font-bold">메시지</span>
+    </div>
+
+  </div>
+
+  <script>
+    const MY_CONTACT = {
+      name: '강은애',
+      phone: '010-2972-1559',
+      kakaoOpenChatUrl: 'https://open.kakao.com/o/sGQ1mXZi'
+    };
+
+    const appState = {
+      housingType: 'apt',
+      pyung: 32,
+      furnishing: 'standard',
+      residence: 'owner',
+      currentCaseIndex: 0,
+      currentApplianceTab: 7,
+      selectedRepairItem: 'tv',
+      chartInstance: null
+    };
+
+    const appliances7 = [
+      "TV (대형 스마트TV)", "냉장고 (양문형)", "김치냉장고",
+      "세탁기 (드럼/통돌이)", "에어컨 (시스템/스탠드)", "전자레인지", "공기청정기"
+    ];
+
+    const appliances32 = [
+      "TV", "냉장고", "김치냉장고", "세탁기", "에어컨", "전자레인지", "공기청정기",
+      "식기세척기", "의류건조기", "인덕션/전기레인지", "오븐/광파오븐", "유무선청소기",
+      "로봇청소기", "제습기", "냉온정수기", "에스프레소 커피머신", "전자식 비데",
+      "스타일러(의류관리기)", "전신 안마의자", "압력전기밥솥", "음식물처리기",
+      "식기건조살균기", "제빙기", "초고속블렌더/믹서", "와인셀러", "홈시어터 프로젝터",
+      "사운드바/오디오", "가습기", "전기 온풍기/라디에이터", "전동 침대/리클라이너",
+      "의류 보풀제거기", "헤어드라이어/스타일러"
+    ];
+
+    const repairExamples = {
+      tv: { total: 850000, payout: 830000 },
+      fridge: { total: 600000, payout: 580000 },
+      ac: { total: 550000, payout: 530000 }
+    };
+
+    const courtCases = [
+      {
+        badge: '사례 1: 대법원 확정 판례',
+        ruling: '1억 4,000만 원 배상 판결',
+        headline: '"외출 중 냉장고 뒤 콘센트 먼지 합선... 내 집도 탔는데 이웃집 1억 4천 배상?"',
+        narrative: '콘센트에 쌓인 미세 먼지와 습기로 인한 전기 트래킹(합선) 현상으로 화재 발생. 거주자의 고의나 과실이 없었음에도 법원은 「공작물 소유자 및 점유자 무과실 책임」을 인정하여 위층 2세대와 아래층 1세대의 도배, 가구 그을음 및 소화수 피해 1억 4천만 원을 전액 배상하라고 판결했습니다.',
+        tip: '2009년 실화책임법 개정으로 단순 부주의나 자연 노후 배선 화재라도 이웃집에 피해를 주면 민법 제750조에 의해 100% 손해배상 채무를 집니다.'
+      },
+      {
+        badge: '사례 2: 자력 복구 파산 위기',
+        ruling: '자비 7,200만 원 날림',
+        headline: '"윗집 불 끄느라 쏟아진 소화수로 우리 집 가전·천장 침수... 윗집은 무보험 파산?"',
+        narrative: '윗집 주방 화재 진압 과정에서 소방관들의 소화수 수천 리터가 아랫집으로 폭포수처럼 쏟아져 대형TV, 에어컨, 수입 소파, 천장이 곰팡이와 물바다가 됨. 그러나 불을 낸 윗집이 무보험 상태에 개인파산을 신청하여 단 한 푼도 보상받지 못하고 자력으로 7천만 원을 복구해야 했습니다.',
+        tip: '개별 주택화재보험에 가입되어 있었다면 상대방의 자력 여부와 관계없이 우리 보험사에서 100% 즉시 보상받을 수 있습니다.'
+      },
+      {
+        badge: '사례 3: 세입자 전액 구상권 소송',
+        ruling: '1억 8,000만 원 통장 압류',
+        headline: '"전세 살던 아파트 주방 화재... 집주인 보험사가 세입자에게 소송을 걸어왔습니다."',
+        narrative: '전세 거주자가 음식물 조리 중 발생한 주방 화재. 집주인의 화재보험사에서 건물 복구비를 집주인에게 먼저 지급한 후, 과실이 있는 세입자에게 1억 8,000만 원 전액을 청구하는 구상권 소송을 제기하여 월급과 통장이 전액 압류되었습니다.',
+        tip: '집주인 단체보험은 세입자를 절대 지켜주지 않습니다. 임차자 배상책임 특약이 포함된 본인 명의 화재보험이 필수입니다.'
+      }
+    ];
+
+    function computeLoss() {
+      let baseBuildingCost = 3600000;
+      if (appState.housingType === 'villa') baseBuildingCost = 3300000;
+      if (appState.housingType === 'house') baseBuildingCost = 4300000;
+      const building = Math.round(appState.pyung * baseBuildingCost);
+
+      let furnishCoeff = appState.furnishing === 'premium' ? 1.6 : 1.0;
+      const furniture = Math.round(appState.pyung * 2000000 * furnishCoeff);
+
+      let neighborMultiplier = 1.0;
+      if (appState.housingType === 'apt') neighborMultiplier = 1.35;
+      if (appState.housingType === 'villa') neighborMultiplier = 1.05;
+      if (appState.housingType === 'house') neighborMultiplier = 0.45;
+      const neighbors = Math.round(135000000 * neighborMultiplier * (appState.pyung / 32));
+
+      const hotel = 15000000;
+      const fine = 15000000;
+      const total = building + furniture + neighbors + hotel + fine;
+
+      let groupPayout = 0;
+      if (appState.housingType === 'apt') {
+        groupPayout = Math.min(45000000, Math.round(building * 0.25)) + 15000000;
+      } else if (appState.housingType === 'villa') {
+        groupPayout = 10000000;
+      } else {
+        groupPayout = 0;
+      }
+
+      const debt = Math.max(0, total - groupPayout);
+      return { building, furniture, neighbors, hotel, fine, total, groupPayout, debt };
+    }
+
+    function formatWon(val) {
+      const eok = Math.floor(val / 100000000);
+      const man = Math.floor((val % 100000000) / 10000);
+      let str = '';
+      if (eok > 0) str += `${eok}억 `;
+      if (man > 0) str += `${man.toLocaleString()}만 `;
+      return (str.trim() || '0') + ' 원';
+    }
+
+    function refreshSimulatorUI() {
+      const loss = computeLoss();
+
+      document.getElementById('txt-total-loss').textContent = formatWon(loss.total);
+      document.getElementById('txt-debt-bomb').textContent = `약 ${formatWon(loss.debt)} 빚더미`;
+      document.getElementById('label-debt-val').textContent = formatWon(loss.debt);
+
+      document.getElementById('loss-building').textContent = formatWon(loss.building);
+      document.getElementById('loss-furniture').textContent = formatWon(loss.furniture);
+      document.getElementById('loss-neighbors').textContent = formatWon(loss.neighbors);
+      document.getElementById('loss-hotel').textContent = formatWon(loss.hotel);
+      document.getElementById('loss-fine').textContent = formatWon(loss.fine);
+
+      const tenantNotice = document.getElementById('tenant-alert-box');
+      if (appState.residence === 'tenant') {
+        tenantNotice.classList.remove('hidden');
+      } else {
+        tenantNotice.classList.add('hidden');
+      }
+
+      updateChart(loss);
+    }
+
+    function updateChart(loss) {
+      const ctx = document.getElementById('lossComparisonChart').getContext('2d');
+      const data = {
+        labels: ['단체보험만 믿었을 때', '개별 화재보험 가입 시'],
+        datasets: [
+          {
+            label: '내 통장 본인 빚',
+            data: [Math.round(loss.debt / 10000), 0],
+            backgroundColor: '#EF4444',
+            borderRadius: 8,
+            barThickness: 34
+          },
+          {
+            label: '보험사 지급 보상금',
+            data: [Math.round(loss.groupPayout / 10000), Math.round(loss.total / 10000)],
+            backgroundColor: '#10B981',
+            borderRadius: 8,
+            barThickness: 34
+          }
+        ]
+      };
+
+      if (appState.chartInstance) {
+        appState.chartInstance.data = data;
+        appState.chartInstance.update();
+      } else {
+        appState.chartInstance = new Chart(ctx, {
+          type: 'bar',
+          data: data,
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              x: {
+                stacked: true,
+                grid: { display: false },
+                ticks: { color: '#334155', font: { size: 12, weight: 'bold' } }
+              },
+              y: {
+                stacked: true,
+                grid: { color: '#E2E8F0', drawBorder: false },
+                ticks: {
+                  color: '#64748B',
+                  font: { size: 11 },
+                  callback: function(v) { return (v / 10000).toFixed(1) + '억'; }
+                }
+              }
+            },
+            plugins: {
+              legend: {
+                position: 'top',
+                labels: { color: '#334155', font: { size: 11 }, boxWidth: 12, usePointStyle: true }
+              },
+              tooltip: {
+                callbacks: {
+                  label: function(ctx) {
+                    return ctx.dataset.label + ': ' + (ctx.raw).toLocaleString() + '만 원';
+                  }
+                }
+              }
+            }
+          }
+        });
+      }
+    }
+
+    function renderApplianceTags(type) {
+      const container = document.getElementById('app-tags-container');
+      const listTitle = document.getElementById('app-list-title');
+      const listCount = document.getElementById('app-list-count');
+      const items = type === 7 ? appliances7 : appliances32;
+
+      listTitle.textContent = type === 7 ? '⭐ 7대 핵심 가전 품목 리스트:' : '🔥 32대 일상 가전 전체 품목:';
+      listCount.textContent = `총 ${items.length}개 품목`;
+
+      container.innerHTML = items.map(item => `
+        <span class="inline-block text-xs font-semibold px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-600">
+          ${item}
+        </span>
+      `).join('');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      async function copyToClipboard(text) {
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+            return true;
+          }
+        } catch (err) {}
+        try {
+          const textarea = document.createElement('textarea');
+          textarea.value = text;
+          textarea.style.position = 'fixed';
+          textarea.style.left = '-9999px';
+          document.body.appendChild(textarea);
+          textarea.focus();
+          textarea.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(textarea);
+          return ok;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      function buildSmsHref(phone, bodyText) {
+        const cleanPhone = phone.replace(/[^0-9]/g, '');
+        const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+        const sep = isIOS ? '&' : '?';
+        return `sms:${cleanPhone}${sep}body=${encodeURIComponent(bodyText)}`;
+      }
+
+      const activeClass = 'bg-hwa-500 text-white border-hwa-500 shadow-sm';
+      const inactiveClass = 'bg-white text-slate-600 border-slate-200 hover:text-ink';
+
+      document.querySelectorAll('.housing-opt').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.housing-opt').forEach(b => {
+            b.className = `housing-opt py-3 px-2 rounded-xl text-sm font-bold border transition-all text-center tap-scale ${inactiveClass}`;
+          });
+          btn.className = `housing-opt py-3 px-2 rounded-xl text-sm font-bold border transition-all text-center tap-scale ${activeClass}`;
+          appState.housingType = btn.getAttribute('data-val');
+          refreshSimulatorUI();
+        });
+      });
+
+      document.querySelectorAll('.pyung-opt').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.pyung-opt').forEach(b => {
+            b.className = `pyung-opt py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition-all tap-scale ${inactiveClass}`;
+          });
+          btn.className = `pyung-opt py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition-all tap-scale ${activeClass}`;
+          appState.pyung = parseInt(btn.getAttribute('data-val'), 10);
+          document.getElementById('pyung-label').textContent = `${appState.pyung}평형 (${Math.round(appState.pyung * 3.3)}㎡)`;
+          refreshSimulatorUI();
+        });
+      });
+
+      document.querySelectorAll('.furnish-opt').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.furnish-opt').forEach(b => {
+            b.className = `furnish-opt py-3 px-3 rounded-xl text-xs sm:text-sm font-bold border text-left tap-scale ${inactiveClass}`;
+          });
+          btn.className = `furnish-opt py-3 px-3 rounded-xl text-xs sm:text-sm font-bold border text-left tap-scale ${activeClass}`;
+          appState.furnishing = btn.getAttribute('data-val');
+          refreshSimulatorUI();
+        });
+      });
+
+      document.querySelectorAll('.owner-opt').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.owner-opt').forEach(b => {
+            b.className = `owner-opt py-3 px-3 rounded-xl text-xs sm:text-sm font-bold border text-center tap-scale ${inactiveClass}`;
+          });
+          btn.className = `owner-opt py-3 px-3 rounded-xl text-xs sm:text-sm font-bold border text-center tap-scale ${activeClass}`;
+          appState.residence = btn.getAttribute('data-val');
+          refreshSimulatorUI();
+        });
+      });
+
+      document.getElementById('recalc-btn').addEventListener('click', () => {
+        refreshSimulatorUI();
+        showToast('🔥 우리 집 화재 예상 손해액이 산출되었습니다!', '📊');
+        document.getElementById('sim-result-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      document.getElementById('btn-kakao-share').addEventListener('click', async () => {
+        const loss = computeLoss();
+        const currentUrl = window.location.href;
+        const shareTitle = `[우리 집 화재 진단] 총 예상 피해액 ${formatWon(loss.total)}`;
+        const shareText = `관리비 단체보험만 믿다간 내 주머니에서 ${formatWon(loss.debt)} 빚더미? 지금 바로 우리 집 맞춤 예상 피해액을 확인해보세요.`;
+
+        if (navigator.share) {
+          try {
+            await navigator.share({
+              title: shareTitle,
+              text: shareText,
+              url: currentUrl
+            });
+            return;
+          } catch (err) {
+            if (err && err.name === 'AbortError') return;
+          }
+        }
+
+        const copied = await copyToClipboard(`${shareTitle}\n${shareText}\n👉 ${currentUrl}`);
+        if (copied) {
+          showToast('진단 결과와 링크가 복사되었습니다! 카톡에 붙여넣기 하세요.', '📋');
+        } else {
+          showToast('상단 주소창의 링크를 복사해 카카오톡으로 공유해 주세요.', '🔗');
+        }
+      });
+
+      document.querySelectorAll('.case-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.case-tab').forEach(b => {
+            b.className = 'case-tab flex-1 py-2.5 text-xs sm:text-sm font-black rounded-lg transition-all text-center text-slate-500 border border-transparent hover:text-ink';
+          });
+          btn.className = 'case-tab flex-1 py-2.5 text-xs sm:text-sm font-black rounded-lg transition-all text-center bg-hwa-500 text-white border border-hwa-500 shadow-sm';
+
+          const idx = parseInt(btn.getAttribute('data-case'), 10);
+          const item = courtCases[idx];
+
+          document.getElementById('case-badge').textContent = item.badge;
+          document.getElementById('case-ruling').textContent = item.ruling;
+          document.getElementById('case-headline').textContent = item.headline;
+          document.getElementById('case-narrative').innerHTML = item.narrative;
+          document.getElementById('case-legal-tip').innerHTML = `💡 <strong class="text-hwa-700">법적 핵심:</strong> ${item.tip}`;
+        });
+      });
+
+      const tab7 = document.getElementById('tab-app-7');
+      const tab32 = document.getElementById('tab-app-32');
+
+      tab7.addEventListener('click', () => {
+        tab7.className = 'py-2.5 px-3 rounded-lg text-xs sm:text-sm font-black transition-all tap-scale bg-hwa-500 text-white border border-hwa-500 shadow-sm';
+        tab32.className = 'py-2.5 px-3 rounded-lg text-xs sm:text-sm font-black transition-all tap-scale text-slate-500 border border-transparent hover:text-ink';
+        appState.currentApplianceTab = 7;
+        renderApplianceTags(7);
+      });
+
+      tab32.addEventListener('click', () => {
+        tab32.className = 'py-2.5 px-3 rounded-lg text-xs sm:text-sm font-black transition-all tap-scale bg-hwa-500 text-white border border-hwa-500 shadow-sm';
+        tab7.className = 'py-2.5 px-3 rounded-lg text-xs sm:text-sm font-black transition-all tap-scale text-slate-500 border border-transparent hover:text-ink';
+        appState.currentApplianceTab = 32;
+        renderApplianceTags(32);
+      });
+
+      document.querySelectorAll('.repair-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.repair-btn').forEach(b => {
+            b.className = 'repair-btn py-2 px-1 text-center rounded-lg border text-xs font-bold transition-all bg-white border-slate-200 text-slate-500';
+          });
+          btn.className = 'repair-btn py-2 px-1 text-center rounded-lg border text-xs font-bold transition-all bg-emerald-50 border-emerald-500 text-emerald-700';
+
+          const key = btn.getAttribute('data-repair');
+          const data = repairExamples[key];
+          document.getElementById('repair-total-cost').textContent = data.total.toLocaleString() + ' 원';
+          document.getElementById('repair-payout').textContent = data.payout.toLocaleString() + ' 원';
+        });
+      });
+
+      const modal = document.getElementById('lead-modal');
+      const openModalBtn = document.getElementById('open-cta-modal');
+      const closeModalBtn = document.getElementById('close-modal');
+      const successCloseBtn = document.getElementById('modal-success-close');
+      const submitLeadBtn = document.getElementById('submit-lead');
+      const leadForm = document.getElementById('lead-form');
+      const modalSuccess = document.getElementById('modal-success-box');
+      const phoneInput = document.getElementById('modal-client-phone');
+
+      openModalBtn.addEventListener('click', () => {
+        document.getElementById('modal-house').value = appState.housingType;
+        document.getElementById('modal-pyung').value = appState.pyung.toString();
+        const ownerRadio = document.querySelector(`input[name="modal_owner_radio"][value="${appState.residence}"]`);
+        if (ownerRadio) ownerRadio.checked = true;
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      });
+
+      function hideModal() {
+        modal.classList.add('hidden');
+        document.body.style.overflow = '';
+        setTimeout(() => {
+          leadForm.classList.remove('hidden');
+          modalSuccess.classList.add('hidden');
+        }, 300);
+      }
+
+      closeModalBtn.addEventListener('click', hideModal);
+      successCloseBtn.addEventListener('click', hideModal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) hideModal();
+      });
+
+      phoneInput.addEventListener('input', (e) => {
+        let v = e.target.value.replace(/[^0-9]/g, '');
+        if (v.length > 3 && v.length <= 7) {
+          v = v.slice(0, 3) + '-' + v.slice(3);
+        } else if (v.length > 7) {
+          v = v.slice(0, 3) + '-' + v.slice(3, 7) + '-' + v.slice(7, 11);
+        }
+        e.target.value = v;
+      });
+
+      submitLeadBtn.addEventListener('click', async () => {
+        const name = document.getElementById('modal-client-name').value.trim();
+        const phone = phoneInput.value.trim();
+        const privacy = document.getElementById('modal-privacy').checked;
+
+        if (!name) {
+          showToast('고객 성함을 입력해 주세요.', '⚠️');
+          document.getElementById('modal-client-name').focus();
+          return;
+        }
+        if (!phone || phone.length < 12) {
+          showToast('올바른 휴대폰 번호를 입력해 주세요.', '⚠️');
+          phoneInput.focus();
+          return;
+        }
+        if (!privacy) {
+          showToast('개인정보 수집 이용에 동의해 주세요.', '⚠️');
+          return;
+        }
+
+        const houseMap = { apt: '아파트', villa: '빌라·다세대', house: '단독주택' };
+        const selectedHouse = houseMap[document.getElementById('modal-house').value] || '아파트';
+        const selectedPyung = document.getElementById('modal-pyung').value;
+        const selectedOwnerEl = document.querySelector('input[name="modal_owner_radio"]:checked');
+        const selectedOwner = selectedOwnerEl && selectedOwnerEl.value === 'tenant' ? '전·월세 세입자' : '자가 소유';
+        const loss = computeLoss();
+
+        const inquiryMessage = [
+          '[우리 집 화재·누수 1분 진단 신청]',
+          `• 신청자: ${name} (${phone})`,
+          `• 주택정보: ${selectedHouse} / ${selectedPyung}평형 / ${selectedOwner}`,
+          `• 예상 피해액: ${formatWon(loss.total)} (예상 자부담 ${formatWon(loss.debt)})`,
+          '맞춤 보장 한도 및 최저 보험료 안내 부탁드립니다.'
+        ].join('\n');
+
+        const cleanAgentPhone = MY_CONTACT.phone.replace(/[^0-9]/g, '');
+        const smsHref = buildSmsHref(MY_CONTACT.phone, inquiryMessage);
+
+        document.getElementById('display-agent-name').textContent = MY_CONTACT.name;
+        document.getElementById('direct-sms-btn').setAttribute('href', smsHref);
+        document.getElementById('direct-call-btn').setAttribute('href', `tel:${cleanAgentPhone}`);
+        document.getElementById('direct-call-label').textContent = `담당자에게 바로 전화하기 (${MY_CONTACT.phone})`;
+
+        const kakaoBtn = document.getElementById('direct-kakao-btn');
+        if (MY_CONTACT.kakaoOpenChatUrl && MY_CONTACT.kakaoOpenChatUrl.trim() !== '') {
+          kakaoBtn.setAttribute('href', MY_CONTACT.kakaoOpenChatUrl.trim());
+          kakaoBtn.classList.remove('hidden');
+          kakaoBtn.onclick = async () => {
+            await copyToClipboard(inquiryMessage);
+            showToast('진단 내용이 복사되었습니다! 카톡방에 붙여넣기 하세요.', '📋');
+          };
+        } else {
+          kakaoBtn.classList.add('hidden');
+        }
+
+        await copyToClipboard(inquiryMessage);
+        leadForm.classList.add('hidden');
+        modalSuccess.classList.remove('hidden');
+
+        if (MY_CONTACT.kakaoOpenChatUrl && MY_CONTACT.kakaoOpenChatUrl.trim() !== '') {
+          showToast('진단 내용이 복사되었습니다! 오픈채팅에 붙여넣기 해주세요.', '💬');
+          window.open(MY_CONTACT.kakaoOpenChatUrl.trim(), '_blank', 'noopener,noreferrer');
+        } else {
+          showToast('문자 전송 화면으로 연결합니다. 전송 버튼을 눌러주세요!', '✉️');
+          window.location.href = smsHref;
+        }
+      });
+
+      function showToast(text, icon = '✨') {
+        const toast = document.getElementById('toast-notify');
+        document.getElementById('toast-text').textContent = text;
+        document.getElementById('toast-icon').textContent = icon;
+        toast.classList.remove('opacity-0', 'pointer-events-none');
+        toast.classList.add('opacity-100');
+
+        setTimeout(() => {
+          toast.classList.remove('opacity-100');
+          toast.classList.add('opacity-0', 'pointer-events-none');
+        }, 2800);
+      }
+
+      renderApplianceTags(7);
+      refreshSimulatorUI();
+    });
+  </script>
+</body>
+</html>
