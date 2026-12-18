@@ -9,12 +9,12 @@
   <!-- 카카오톡 공유 미리보기용 Open Graph 태그 -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="우리 집 화재·누수 손해액 1분 진단">
-  <meta property="og:description" content="아파트 화재, 단체보험만 믿다간 수억 원 빚더미? 지금 바로 우리 집 맞춤 예상 피해액을 무료로 확인해보세요.">
+  <meta property="og:description" content="로봇청소기 하나에서 시작된 불, 집 전체의 화재가 될 수 있습니다. 우리 집 화재·누수 예상 손해액을 1분 만에 무료로 확인하세요.">
   <meta property="og:url" content="https://kangeunae2027.github.io/home.html">
-  <meta property="og:image" content="https://kangeunae2027.github.io/assets/home_hero.png">
-  <meta property="og:image:width" content="1344">
-  <meta property="og:image:height" content="756">
-  <meta property="og:image:alt" content="아파트와 주택을 따뜻한 오렌지 안전 보호막이 감싸 지켜주는 일러스트">
+  <meta property="og:image" content="https://kangeunae2027.github.io/assets/flyer_hero_robot.jpg">
+  <meta property="og:image:width" content="772">
+  <meta property="og:image:height" content="406">
+  <meta property="og:image:alt" content="밤의 거실, 로봇청소기 옆 멀티탭에서 불꽃이 튀는 모습">
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -24,7 +24,7 @@
   <!-- Google Fonts: Pretendard-friendly Noto Sans KR -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 
   <script>
     tailwind.config = {
@@ -32,6 +32,7 @@
         extend: {
           fontFamily: {
             sans: ['"Noto Sans KR"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            disp: ['"Black Han Sans"', '"Noto Sans KR"', 'sans-serif'],
           },
           colors: {
             hwa: {
@@ -95,6 +96,25 @@
       transform: scale(0.97);
     }
 
+    /* 플라이어 스타일 디스플레이 타이포 */
+    .display {
+      font-family: 'Black Han Sans', 'Noto Sans KR', sans-serif;
+      letter-spacing: -0.015em;
+      font-weight: 400;
+    }
+    .display-sm {
+      font-family: 'Black Han Sans', 'Noto Sans KR', sans-serif;
+      letter-spacing: -0.01em;
+      font-weight: 400;
+    }
+    .marker {
+      background-image: linear-gradient(transparent 64%, rgba(243, 115, 33, 0.28) 64%);
+      background-repeat: no-repeat;
+    }
+    .photo-shadow {
+      box-shadow: 0 18px 40px -22px rgba(15, 23, 42, 0.45);
+    }
+
     select {
       appearance: none;
       -webkit-appearance: none;
@@ -120,26 +140,45 @@
     </div>
 
     <!-- HERO HEADER -->
-    <header class="px-5 pt-8 pb-7 relative overflow-hidden bg-white border-b border-slate-200">
-      <div class="absolute -top-16 -right-14 w-52 h-52 bg-hwa-500/10 rounded-full blur-3xl pointer-events-none"></div>
-      <div class="absolute top-32 -left-16 w-44 h-44 bg-amber-300/20 rounded-full blur-3xl pointer-events-none"></div>
+    <header class="pt-7 pb-7 relative overflow-hidden bg-[#FFFBF5] border-b border-slate-200">
+      <div class="absolute -top-20 -right-16 w-56 h-56 bg-hwa-500/15 rounded-full blur-3xl pointer-events-none"></div>
 
-      <div class="relative inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-hwa-50 border border-hwa-200 text-hwa-700 text-xs font-bold mb-4">
-        <span>🔥</span>
-        <span>아파트·빌라 거주자 긴급 점검</span>
+      <div class="px-5 relative">
+        <div class="inline-flex items-center space-x-2 px-3 py-1.5 rounded-full bg-white border border-hwa-200 text-hwa-700 text-[11px] font-extrabold mb-4 shadow-sm">
+          <span>🔥</span>
+          <span>아파트·빌라 거주자 긴급 점검</span>
+        </div>
+
+        <h1 class="display text-[36px] leading-[1.1] text-ink">
+          우리 집도?<br>
+          <span class="text-hwa-500">네, 우리 집도.</span>
+        </h1>
+
+        <p class="mt-4 text-[17px] font-black leading-[1.35] text-ink">
+          로봇청소기 하나에서 시작된 불,<br>
+          <span class="marker">집 전체의 화재</span>가 될 수 있습니다.
+        </p>
+
+        <p class="mt-3 text-[13px] text-slate-600 leading-relaxed font-medium">
+          불이 날 만한 집이라서 화재보험에 가입하는 것이 아닙니다.<br>
+          평범한 우리 집에서도 화재는 시작될 수 있습니다.
+        </p>
       </div>
 
-      <h1 class="relative text-2xl sm:text-[26px] font-black leading-tight tracking-tight text-ink mb-4">
-        "아파트 관리비 단체보험?<br>
-        <span class="text-hwa-500 underline decoration-hwa-200 decoration-4 underline-offset-4">화재 한 번이면 전 재산과<br>전세금이 통째로 날아갑니다"</span>
-      </h1>
+      <!-- HERO PHOTO (플라이어에서 사진만 크롭) -->
+      <figure class="relative mt-6 photo-shadow">
+        <img src="assets/flyer_hero_robot.jpg"
+             alt="밤의 거실, 로봇청소기가 돌아다니고 소파 옆 멀티탭에서 불꽃이 튀는 모습"
+             width="772" height="406" fetchpriority="high" decoding="async"
+             class="block w-full h-auto">
+        <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0B1220]/90 via-[#0B1220]/40 to-transparent pointer-events-none"></div>
+        <figcaption class="absolute bottom-3.5 left-5 right-5 flex items-center gap-2">
+          <span class="shrink-0 text-[10px] font-black text-ink bg-hwa-500 px-2 py-1 rounded-md leading-none">POINT</span>
+          <span class="text-[11px] font-bold text-white leading-snug drop-shadow">외출 중에도 24시간 전원이 연결된 생활가전</span>
+        </figcaption>
+      </figure>
 
-      <p class="relative text-slate-600 text-base leading-relaxed mb-6 font-medium">
-        "내 잘못 없으니 괜찮겠지?"라는 방심 하나로<br>
-        <strong class="text-ink font-bold underline decoration-red-300 decoration-2 underline-offset-2">이웃집 수억 원 배상 빚더미</strong>에 앉아 평생 신용불량자가 될 수 있습니다.
-      </p>
-
-      <div class="relative grid grid-cols-3 gap-2.5 bg-[#F8FAFC] p-4 rounded-2xl border border-slate-200">
+      <div class="relative mx-5 mt-5 grid grid-cols-3 gap-2.5 bg-white p-4 rounded-2xl border border-slate-200 shadow-card">
         <div class="text-center">
           <p class="text-[11px] text-slate-500 font-bold">주거 화재 원인</p>
           <p class="text-xl font-black text-hwa-500 mt-1">53.4%</p>
@@ -156,37 +195,55 @@
           <p class="text-[11px] text-red-600 font-bold mt-0.5">전액 개인 채무</p>
         </div>
       </div>
-
-      <!-- HERO ILLUSTRATION -->
-      <figure class="relative mt-5 rounded-2xl border border-slate-200 overflow-hidden shadow-card bg-white">
-        <img src="assets/home_hero.png"
-             alt="아파트와 주택을 따뜻한 오렌지 안전 보호막이 감싸 지켜주는 일러스트"
-             width="1344" height="756" fetchpriority="high" decoding="async"
-             class="block w-full h-auto">
-      </figure>
     </header>
 
     <!-- SECTION 1: TRUTH OF APARTMENT GROUP INSURANCE -->
-    <section class="px-5 py-7 bg-[#F8FAFC] border-b border-slate-200">
-      <div class="flex items-center space-x-2.5 mb-2">
-        <span class="text-2xl">⚠️</span>
-        <div>
-          <h2 class="text-lg sm:text-xl font-black text-ink tracking-tight">아파트 관리비 단체보험의 치명적 함정 3가지</h2>
-        </div>
+    <section class="pt-9 pb-8 bg-[#F8FAFC] border-b border-slate-200">
+      <div class="px-5">
+        <span class="inline-block text-[11px] font-black text-hwa-700 bg-white px-3 py-1 rounded-full border border-hwa-200 shadow-sm">
+          ⚠️ 관리비 단체보험 점검
+        </span>
+        <h2 class="display mt-3 text-[25px] leading-[1.16] text-ink">
+          “아파트 단체보험이 있으니<br>우리 집도 다 보장되겠지?”
+        </h2>
+        <p class="display mt-1.5 text-[25px] leading-[1.16] text-hwa-500">
+          → 꼭 그렇지는 않습니다.
+        </p>
+        <p class="mt-3 text-[13px] text-slate-600 leading-relaxed">
+          매월 관리비로 몇 백 원씩 내는 단체보험은 <strong class="text-ink">공용부 중심</strong>으로 가입된 경우가 많아, 우리 세대 내부와 가재도구가 어디까지 보장되는지 반드시 확인해야 합니다.
+        </p>
       </div>
-      <p class="text-sm text-slate-500 mb-5 leading-normal">
-        매월 관리비로 몇 백 원씩 내는 단체보험, 과연 내 집과 내 가족을 지켜줄 수 있을까요?
-      </p>
 
-      <!-- LIABILITY ILLUSTRATION -->
-      <figure class="mb-5 rounded-2xl border border-slate-200 overflow-hidden shadow-card bg-white">
-        <img src="assets/home_liability.png"
-             alt="한 세대에서 시작된 불씨와 누수가 옆집과 아래층으로 번지는 모습을 그린 건물 단면 일러스트"
-             width="1077" height="606" loading="lazy" decoding="async"
+      <!-- 3 RISK FILMSTRIP (플라이어 사진 3컷 크롭) -->
+      <figure class="mt-5 photo-shadow">
+        <img src="assets/flyer_trio_risks.jpg"
+             alt="로봇청소기 옆 멀티탭에서 불꽃이 튀는 거실, 천장에서 물이 새는 거실과 양동이, 냉장고·TV·세탁기·공기청정기 등 가전 나열 장면"
+             width="1328" height="451" loading="lazy" decoding="async"
              class="block w-full h-auto">
+        <figcaption class="grid grid-cols-3 bg-ink text-center">
+          <div class="py-2.5 border-r border-white/10">
+            <p class="display-sm text-[13px] text-hwa-500 leading-none">화재</p>
+            <p class="text-[10px] text-slate-300 mt-1">내 집 내부·가재도구</p>
+          </div>
+          <div class="py-2.5 border-r border-white/10">
+            <p class="display-sm text-[13px] text-white leading-none">누수</p>
+            <p class="text-[10px] text-slate-300 mt-1">급배수·아랫집 배상</p>
+          </div>
+          <div class="py-2.5">
+            <p class="display-sm text-[13px] text-white leading-none">가전 고장</p>
+            <p class="text-[10px] text-slate-300 mt-1">수리비 실손</p>
+          </div>
+        </figcaption>
       </figure>
 
-      <div class="space-y-3.5">
+      <div class="px-5 mt-6">
+        <h3 class="text-[15px] font-black text-ink flex items-center gap-1.5">
+          <span class="w-1.5 h-4 bg-hwa-500 rounded-full"></span>
+          단체보험이 놓치는 치명적 함정 3가지
+        </h3>
+      </div>
+
+      <div class="px-5 mt-3 space-y-3.5">
         <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-card">
           <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-100">
             <div class="flex items-center space-x-2">
@@ -234,10 +291,10 @@
         <span class="inline-block bg-white text-hwa-600 border border-hwa-200 text-[11px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider mb-2.5 shadow-sm">
           Real-Time Damage Simulator
         </span>
-        <h2 class="text-xl sm:text-2xl font-black text-ink leading-tight">
-          우리 집 불나면 빚이 얼마 생길까?
+        <h2 class="display text-[27px] leading-[1.14] text-ink">
+          우리 집 불나면<br><span class="text-hwa-500">빚이 얼마</span> 생길까?
         </h2>
-        <p class="text-sm text-slate-500 mt-1.5">
+        <p class="text-sm text-slate-500 mt-2">
           주택 조건과 평수를 누르면 실시간 예상 피해액이 계산됩니다.
         </p>
       </div>
@@ -418,11 +475,21 @@
         <span class="text-[11px] font-black text-hwa-700 bg-white px-3 py-1 rounded-full border border-hwa-200 shadow-sm">
           ⚖️ 대법원 확정 판례
         </span>
-        <h2 class="text-xl font-black text-ink mt-2 leading-tight">
-          "내 잘못 없어도 수억 원 배상?"<br>억울한 법원 판결 3선
+        <h2 class="display text-[26px] leading-[1.15] text-ink mt-2.5">
+          “내 잘못 없어도<br>수억 원 배상?”
         </h2>
-        <p class="text-sm text-slate-500 mt-1">화재는 억울해도 법적 배상 책임을 피해갈 수 없습니다.</p>
+        <p class="mt-2 text-[15px] font-black text-hwa-500 leading-snug">
+          억울해도 피할 수 없는 법원 판결 3선
+        </p>
+        <p class="text-sm text-slate-500 mt-1.5">화재는 억울해도 법적 배상 책임을 피해갈 수 없습니다.</p>
       </div>
+
+      <figure class="mb-4 rounded-2xl border border-slate-200 overflow-hidden shadow-card bg-white">
+        <img src="assets/home_liability.png"
+             alt="한 세대에서 시작된 불씨와 누수가 옆집과 아래층으로 번지는 모습을 그린 건물 단면 일러스트"
+             width="1077" height="606" loading="lazy" decoding="async"
+             class="block w-full h-auto">
+      </figure>
 
       <div class="flex space-x-1.5 mb-3.5 bg-white p-1.5 rounded-xl border border-slate-200" id="case-tab-group">
         <button type="button" data-case="0" class="case-tab active-case-btn flex-1 py-2.5 text-xs sm:text-sm font-black rounded-lg transition-all text-center bg-hwa-500 text-white border border-hwa-500 shadow-sm">
@@ -461,24 +528,29 @@
     <!-- SECTION 4: EVERYDAY BENEFIT SPECIAL EXHIBITION -->
     <section class="px-5 py-8 bg-white border-b border-slate-200">
 
-      <div class="text-center mb-6">
-        <span class="inline-block bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider mb-2.5">
+      <div class="text-center mb-5">
+        <span class="inline-block bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-extrabold px-3 py-1 rounded-full mb-3">
           불 안 나도 매년 본전 뽑는 실생활 특약
         </span>
-        <h2 class="text-xl sm:text-2xl font-black text-ink leading-tight">
-          화재 평생 안 나도 돈 버는<br>3대 일상 보장 체험관
+        <h2 class="display text-[28px] leading-[1.13] text-ink">
+          불이 나도,<br>물이 새도,<br><span class="text-hwa-500">가전이 멈춰도.</span>
         </h2>
-        <p class="text-sm text-slate-500 mt-1.5">
-          가전 수리비, 누수 마루 교체, 호텔 숙박비로 보험료 이상을 챙깁니다.
+        <p class="mt-3.5 text-[13px] text-slate-600 leading-relaxed">
+          화재만 대비하는 시대는 지났습니다.<br>
+          <strong class="text-ink font-bold">이제, 우리 집 수리비까지 보험으로.</strong>
         </p>
       </div>
 
-      <!-- BENEFIT ILLUSTRATION -->
-      <figure class="mb-6 rounded-2xl border border-slate-200 overflow-hidden shadow-card bg-white">
-        <img src="assets/home_benefit.png"
-             alt="TV·냉장고·세탁기 등 생활 가전과 가족, 따뜻한 집을 표현한 일러스트"
-             width="1150" height="647" loading="lazy" decoding="async"
+      <!-- APPLIANCE PHOTO (플라이어 가전 사진 크롭) -->
+      <figure class="-mx-5 mb-6 photo-shadow">
+        <img src="assets/flyer_appliances.jpg"
+             alt="양문형 냉장고, 대형 TV, 드럼세탁기, 공기청정기, 로봇청소기가 나란히 놓인 우리 집 가전"
+             width="439" height="451" loading="lazy" decoding="async"
              class="block w-full h-auto">
+        <figcaption class="flex items-center justify-between gap-2 bg-ink px-5 py-3">
+          <p class="text-[11px] font-bold text-white leading-snug">32대 가전 + 7대 생활가전 수리비 실손</p>
+          <p class="display-sm text-[15px] text-hwa-500 leading-none shrink-0">최대 100만 원</p>
+        </figcaption>
       </figure>
 
       <!-- FEATURE A: 가전제품 고장수리비 -->
@@ -566,6 +638,13 @@
         <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
           아파트와 빌라에서 불보다 훨씬 자주 일어나는 생활 재난이 바로 <strong class="text-ink">'누수'</strong>입니다. 일상에서 흔히 겪는 3대 누수 피해를 완벽히 실손 지원합니다.
         </p>
+
+        <figure class="mb-4 rounded-xl overflow-hidden border border-slate-200">
+          <img src="assets/flyer_leak.jpg"
+               alt="거실 천장에서 물이 줄줄 새어 바닥 양동이에 받고 있는 모습"
+               width="424" height="283" loading="lazy" decoding="async"
+               class="block w-full h-auto">
+        </figure>
 
         <div class="space-y-3">
           <div class="bg-[#F8FAFC] p-3.5 rounded-xl border border-slate-200">
@@ -659,9 +738,9 @@
         <span class="text-[11px] font-black text-hwa-700 bg-white px-3 py-1 rounded-full border border-hwa-200 shadow-sm">
           커피 2~3잔 값의 기적
         </span>
-        <h2 class="text-xl font-black text-ink mt-3 leading-snug">
-          "수억 원 빚더미 막는 비용,<br>
-          <span class="text-hwa-500 underline decoration-hwa-200 decoration-4 underline-offset-2">한 달 딱 1~2만 원대</span>입니다."
+        <h2 class="display text-[26px] leading-[1.16] text-ink mt-3">
+          “수억 원 빚더미 막는 비용,<br>
+          <span class="text-hwa-500">한 달 딱 1~2만 원대</span>입니다.”
         </h2>
 
         <div class="my-5 p-5 rounded-2xl bg-white border border-slate-200 shadow-card">
